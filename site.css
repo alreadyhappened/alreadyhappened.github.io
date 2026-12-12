@@ -759,3 +759,14 @@ html.reader-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .reader, .reader-shade { transition: none; } }
 dialog.about .page > p a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 dialog.about .page > p a:hover { color: var(--gold); }
+
+/* About: a panel inset from the screen edges, with a smaller emblem and larger text. */
+dialog.about { inset: 0 0 auto 0; left: 50%; right: auto; width: min(58rem, calc(100vw - 48px)); transform: translateX(-50%); border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 6px 6px; }
+@keyframes about-down { from { transform: translate(-50%, -100%); } to { transform: translate(-50%, 0); } }
+@keyframes about-up { to { transform: translate(-50%, -100%); } }
+dialog.about .page .disc { width: 120px; margin-bottom: 1.8rem; }
+dialog.about .page > p { font-size: clamp(1.18rem, 1.6vw, 1.32rem); line-height: 1.55; max-width: 38rem; }
+
+/* The page frame: fill the thin strip between the screen edge and the frame line, so content
+   scrolling past never shows through it. */
+.frame { box-shadow: 0 0 0 12px var(--bg); }

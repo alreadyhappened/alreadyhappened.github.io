@@ -840,9 +840,10 @@
     function stop() { running = false; }
 
     /* ----- Choosing a world at the threshold ----- */
+    let justChose = false;
     function choose(w) {
       if (state !== 'threshold') return;
-      world = w; root.dataset.world = w;
+      world = w; root.dataset.world = w; justChose = true;
       setEyes(eyesFor(w));
       commit = { world: w, from: split, to: w === 'natural' ? W + band + 24 : -band - 24, t0: performance.now(), dur: 1350 };
       state = 'committing'; root.dataset.state = 'committing';
@@ -862,6 +863,11 @@
       if (sw) sw.setAttribute('aria-checked', String(world === 'artificial'));
       setEyes(eyesFor(world));
       if (!running) renderOnce();
+      // Ease the page down a little so the medallion moves aside and the top of the list shows.
+      if (justChose) {
+        justChose = false;
+        setTimeout(() => { if (scrollY < 10) window.scrollTo({ top: Math.round(innerHeight * 0.55), behavior: reduced ? 'auto' : 'smooth' }); }, 350);
+      }
     }
 
     onWorldAnimated.push(w => {
