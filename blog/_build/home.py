@@ -24,13 +24,13 @@ LEFT = [  # human minds
     "why-did-slavoj-zizek-write-copy-for", "someone-else-was-in-the-room-where", "the-semiotics-of-spiking-someones",
     "your-dichotomy-between-real-and-fake", "how-to-learn-about-people-in-art", "she-said-i-want-something-that-i",
     "culture-is-a-system", "inertia-with-a-capital-i", "the-for-you-everything", "youre-even-more-on-your-own-from",
-    "what-corecore-was-actually-about", "why-making-up-for-lost-time-is-hard",
+    "what-corecore-was-actually-about", "why-making-up-for-lost-time-is-hard", "what-is-the-white-lotus-for",
 ]
 RIGHT = [  # artificial minds
     "models-speaking-neuralese-probably", "a-natural-development-cannot-be-halted", "dangerously_skip_permissionsjpg",
     "synthetic-men-cant-jump", "please-stop-using-that-mit-cognitive", "how-to-move-two-goalposts-at-the",
     "ai-agents-have-a-trust-value-complexity", "priced-in-replication-and-replicants", "the-things-you-dont-want-to-know",
-    "zucks-friendship-numbers-dont-add", "theres-a-reasonable-chance-that-youre", "what-is-the-white-lotus-for",
+    "zucks-friendship-numbers-dont-add", "theres-a-reasonable-chance-that-youre",
     "agi-isnt-for-happy-people", "the-status-quo-is-dead-long-live",
 ]
 
