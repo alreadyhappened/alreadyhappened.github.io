@@ -566,12 +566,12 @@ PAGE = """<!DOCTYPE html>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script src="/boot.js?v=20261212213823"></script>
+  <script src="/boot.js?v=20261212214239"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{fonts}" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css?v=20261212213823">
-  <script defer src="/site.js?v=20261212213823"></script>
+  <link rel="stylesheet" href="/site.css?v=20261212214239">
+  <script defer src="/site.js?v=20261212214239"></script>
   <script defer src="/cf-analytics.js"></script>
 </head>
 <body class="page-essay">
@@ -582,10 +582,10 @@ PAGE = """<!DOCTYPE html>
   <p class="intro"><a href="/">Stefan Kelly</a></p>
 </header>
 
-<button class="switch" type="button" role="switch" aria-checked="false" aria-label="Show artificial minds">
+<button class="switch" type="button" role="switch" aria-checked="false" aria-label="Show digital minds">
   <span class="switch-label" data-side="natural">Human</span>
   <span class="switch-track"><span class="switch-knob"></span></span>
-  <span class="switch-label" data-side="artificial">Artificial</span>
+  <span class="switch-label" data-side="artificial">Digital</span>
 </button>
 
 <main class="essay">
