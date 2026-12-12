@@ -793,3 +793,32 @@ dialog.about .page > p { font-size: clamp(1.18rem, 1.6vw, 1.32rem); line-height:
 .frame { box-shadow: 0 0 0 12px var(--bg); }
 .reader .essay-title { overflow-wrap: anywhere; }
 html.reader-open .rail { opacity: 0; }
+
+/* Reading column: a comfortable fixed width (the page scrolls sideways if the window is too narrow),
+   and lighter: no header band or border, just the wheel, numerals and X over a soft fade. */
+@media (min-width: 761px) {
+  html.reader-open body { overflow-x: visible; }
+  .beliefs.reading { width: max(100%, calc(19vw + min(24rem, 30vw) + 46rem + 6rem)); }
+  .beliefs.reading .feed { flex-basis: min(24rem, 30vw); }
+  .beliefs.reading .reader { flex: 0 0 46rem; border: 0 !important; }
+  .beliefs.reading .reader-body { padding-left: 24px; padding-right: 24px; }
+}
+.reader-bar { background: linear-gradient(var(--bg) 55%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; padding-bottom: 22px; }
+/* The travelling medallion sits above the page content, so it is never caught behind it. */
+@media (min-width: 761px) {
+  html.hero-follow[data-state] .pane[data-world] > .art-img, html.hero-follow[data-state] .pane[data-world] > .art-gaze { z-index: 2; }
+}
+
+/* The reader's controls float: no band across the column, just small soft pills. */
+.reader-bar { background: none; padding: 14px 16px 0 20px; pointer-events: none; }
+.reader-bar > * { pointer-events: auto; }
+.reader-bar .read-wheel, .reader-toc, .reader-x {
+  background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-radius: 999px; box-shadow: 0 0 0 1px var(--rule-soft);
+}
+.reader-bar .read-wheel { width: 34px; height: 34px; padding: 7px; box-sizing: border-box; }
+.reader-toc { flex: 0 1 auto; padding: .35rem .9rem; }
+.reader-toc:empty { display: none; }
+.reader-x { width: 38px; height: 38px; font-size: 1.7rem; }
+html.reader-open { background: var(--grain), var(--wash), var(--bg); background-attachment: fixed; }
+.entry-title { overflow-wrap: anywhere; }

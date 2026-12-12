@@ -845,7 +845,7 @@
       if (state !== 'threshold') return;
       world = w; root.dataset.world = w; justChose = true;
       setEyes(eyesFor(w));
-      commit = { world: w, from: split, to: w === 'natural' ? W + band + 24 : -band - 24, t0: performance.now(), dur: 1350 };
+      commit = { world: w, from: split, to: w === 'natural' ? W + band + 24 : -band - 24, t0: performance.now(), dur: 1000 };
       state = 'committing'; root.dataset.state = 'committing';
       remember(w);
       onWorld.forEach(f => f(w));
@@ -866,7 +866,15 @@
       // Ease the page down a little so the medallion moves aside and the top of the list shows.
       if (justChose) {
         justChose = false;
-        setTimeout(() => { if (scrollY < 10) window.scrollTo({ top: Math.round(innerHeight * 0.55), behavior: reduced ? 'auto' : 'smooth' }); }, 350);
+        if (scrollY < 10) {
+          const to = Math.round(innerHeight * 0.55);
+          if (reduced) window.scrollTo(0, to);
+          else {   // our own scroll, so it carries straight on from the reveal with the same easing
+            const t0 = performance.now(), dur = 750;
+            const step = t => { const p = clamp01((t - t0) / dur); window.scrollTo({ top: to * (1 - Math.pow(1 - p, 3)), behavior: 'instant' }); if (p < 1) requestAnimationFrame(step); };
+            requestAnimationFrame(step);
+          }
+        }
       }
     }
 
@@ -1087,13 +1095,17 @@
     let swapTimer = 0, lastWorld = root.dataset.world;
     const follow = () => {
       const on = root.dataset.state === 'chosen' && innerWidth > 760;
+      const wasOn = root.classList.contains('hero-follow');
       root.classList.toggle('hero-follow', on);
       root.classList.toggle('is-scrolled', on && scrollY > 40);
       if (!on) return;
       if (root.dataset.world !== lastWorld) {
         lastWorld = root.dataset.world;
-        root.classList.add('hero-swap'); clearTimeout(swapTimer);
-        swapTimer = setTimeout(() => root.classList.remove('hero-swap'), 1400);
+        // glide across only when the switch is flipped after choosing, not on the first choice
+        if (wasOn) {
+          root.classList.add('hero-swap'); clearTimeout(swapTimer);
+          swapTimer = setTimeout(() => root.classList.remove('hero-swap'), 1400);
+        }
       }
       const W = document.documentElement.clientWidth, vh = innerHeight, H = heroBox.offsetHeight;
       const cs = getComputedStyle(heroBox);
@@ -1101,16 +1113,21 @@
       const t0 = parseFloat(cs.getPropertyValue('--art-top')) || vh * 0.18;
       const nat = root.dataset.world === 'natural';
       const x0 = W * (W >= 900 ? (nat ? 0.66 : 0.34) : 0.5), y0 = t0 + h0 / 2 - scrollY;
-      const h1 = Math.min(vh * 0.66, W * 0.38), x1 = nat ? W : 0;
+      const h1 = Math.min(vh * 0.66, W * 0.38), back = root.classList.contains('reader-open') ? h1 * 0.3 : 0;
+      const x1 = nat ? W + back : -back - scrollX;   // while reading it steps further off the edge, and moves with the page sideways
       const away = Math.max(0, vh * 0.75 - beliefsBox.getBoundingClientRect().bottom);
       const y1 = vh / 2 - away;
-      const p = easeIO(clamp01(scrollY / (H * 0.8)));
+      const p = easeIO(clamp01(scrollY / (H * 0.5)));   // reaches the side well before the list arrives
       heroBox.style.setProperty('--mx', lerp(x0, x1, p).toFixed(1) + 'px');
       heroBox.style.setProperty('--my', lerp(y0, y1, p).toFixed(1) + 'px');
       heroBox.style.setProperty('--mh', lerp(h0, h1, p).toFixed(1) + 'px');
     };
     addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);
     new MutationObserver(follow).observe(root, { attributes: true, attributeFilter: ['data-state', 'data-world'] });
+    addEventListener('medallion-move', () => {   // reader opened or closed: glide rather than jump
+      root.classList.add('hero-swap'); clearTimeout(swapTimer);
+      swapTimer = setTimeout(() => root.classList.remove('hero-swap'), 1400); follow();
+    });
     if (document.fonts) document.fonts.ready.then(follow);
     follow();
   }
@@ -1144,13 +1161,20 @@
     panel.addEventListener('scroll', progress, { passive: true });
     async function load(href, push) {
       const my = ++token;
-      root.classList.add('reader-open'); section.classList.add('reading'); panel.setAttribute('aria-hidden', 'false');
+      const wasOpen = root.classList.contains('reader-open');
+      root.classList.add('reader-open'); section.classList.add('reading');
+      if (!wasOpen) dispatchEvent(new Event('medallion-move')); panel.setAttribute('aria-hidden', 'false');
       panel.classList.add('is-loading');
       document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
       document.querySelector(`.feed a.entry[href="${new URL(href, location.href).pathname}"]`)?.closest('li')?.classList.add('is-reading');
       // bring the reading column fully into view
-      const top = section.getBoundingClientRect().top;
-      if (innerWidth > 760 && top > 1) window.scrollTo({ top: scrollY + top, behavior: reduced ? 'auto' : 'smooth' });
+      // bring the reading column into view: down to the list, and sideways if it runs past the window
+      if (innerWidth > 760) {
+        const st = section.getBoundingClientRect().top, r = panel.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+        const dy = st > 1 ? st : 0, dx = r.right > vw ? r.right - vw : r.left < 0 ? r.left : 0;
+        if (dx) window.scrollTo({ left: scrollX + dx, behavior: 'instant' });
+        if (dy) window.scrollTo({ top: scrollY + dy, behavior: reduced ? 'auto' : 'smooth' });
+      }
       try {
         const res = await fetch(href);
         const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
@@ -1179,6 +1203,8 @@
       if (!root.classList.contains('reader-open')) return;
       token++;
       root.classList.remove('reader-open'); section.classList.remove('reading'); panel.setAttribute('aria-hidden', 'true');
+      dispatchEvent(new Event('medallion-move'));
+      if (scrollX) window.scrollTo({ left: 0, behavior: 'instant' });
       document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
       document.title = openedFrom ? openedFrom.title : document.title;
       if (!fromHistory && history.state && history.state.reader) history.back();
