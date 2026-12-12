@@ -1109,6 +1109,87 @@
     follow();
   }
 
+  /* ================= Reading essays in a panel on the home page =================
+     A post in either list opens as a panel that slides over the page (from the right in the human
+     world, the left in the artificial one) instead of leaving the home page. It keeps the essay's own
+     address, so the back button closes it and a shared link still opens the full page. Links from one
+     essay to another open in the same panel. Inside: an X, a reading wheel, and the chapter numerals. */
+  const feeds = document.querySelector('.feed');
+  if (feeds) {
+    const panel = document.createElement('aside');
+    panel.className = 'reader'; panel.setAttribute('aria-hidden', 'true'); panel.tabIndex = -1;
+    const R2 = 8, C2 = 2 * Math.PI * R2;
+    panel.innerHTML = `<div class="reader-bar"><svg class="read-wheel" viewBox="0 0 20 20" aria-hidden="true"><circle class="track" cx="10" cy="10" r="${R2}"/><circle class="fill" cx="10" cy="10" r="${R2}" stroke-dasharray="${C2}" stroke-dashoffset="${C2}"/><circle class="done" cx="10" cy="10" r="${R2 + 0.8}"/></svg><nav class="reader-toc" aria-label="Chapters"></nav><button class="reader-x" type="button" aria-label="Close">&times;</button></div><div class="reader-body"></div>`;
+    const shade = document.createElement('div'); shade.className = 'reader-shade';
+    document.body.append(shade, panel);
+    const bodyEl = panel.querySelector('.reader-body'), toc = panel.querySelector('.reader-toc');
+    const wheel = panel.querySelector('.read-wheel'), wfill = panel.querySelector('.fill');
+    let heads = [], links = [], openedFrom = null, token = 0;
+    const isEssay = a => a && a.origin === location.origin && /^\/blog\/[^/]+\.html$/.test(a.pathname);
+    function progress() {
+      const max = panel.scrollHeight - panel.clientHeight;
+      const p = max > 0 ? clamp01(panel.scrollTop / max) : 1;
+      wfill.setAttribute('stroke-dashoffset', (C2 * (1 - p)).toFixed(2));
+      wheel.classList.toggle('is-done', p >= 0.995);
+      let here = -1;
+      heads.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.35) here = i; });
+      links.forEach((a, i) => a.classList.toggle('is-here', i === here));
+    }
+    panel.addEventListener('scroll', progress, { passive: true });
+    async function load(href, push) {
+      const my = ++token;
+      root.classList.add('reader-open'); panel.setAttribute('aria-hidden', 'false');
+      panel.classList.add('is-loading');
+      try {
+        const res = await fetch(href);
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        if (my !== token) return;
+        const main = doc.querySelector('main.essay');
+        if (!main) throw new Error('no essay');
+        main.querySelector('.essay-foot a[href="/"]')?.remove();
+        bodyEl.innerHTML = ''; bodyEl.append(...main.childNodes);
+        document.title = doc.title;
+        if (push) history.pushState({ reader: href }, '', href);
+        // chapter numerals, from the essay's h2s (or h3s)
+        const b = bodyEl.querySelector('.essay-body');
+        heads = b ? [...b.querySelectorAll('h2')].filter(h => h.textContent.trim()) : [];
+        if (heads.length < 2 && b) heads = [...b.querySelectorAll('h3')].filter(h => h.textContent.trim());
+        if (heads.length < 2) heads = [];
+        toc.innerHTML = ''; links = heads.map((h, i) => {
+          const a = document.createElement('a'); a.href = '#'; a.textContent = h.textContent.trim().replace(/[.:]$/, '');
+          if (!/^[0-9IVXLC]+$/i.test(a.textContent)) a.className = 'is-title';
+          a.addEventListener('click', e => { e.preventDefault(); panel.scrollTo({ top: h.offsetTop - 70, behavior: reduced ? 'auto' : 'smooth' }); });
+          toc.append(a); return a;
+        });
+        panel.scrollTop = 0; panel.classList.remove('is-loading'); progress(); panel.focus({ preventScroll: true });
+      } catch (err) { location.href = href; }   // anything unexpected: just go to the page
+    }
+    function close(fromHistory) {
+      if (!root.classList.contains('reader-open')) return;
+      token++;
+      root.classList.remove('reader-open'); panel.setAttribute('aria-hidden', 'true');
+      document.title = openedFrom ? openedFrom.title : document.title;
+      if (!fromHistory && history.state && history.state.reader) history.back();
+    }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+      const inFeed = a.closest('.feed'), inPanel = a.closest('.reader');
+      if ((inFeed || inPanel) && isEssay(a)) {
+        e.preventDefault();
+        if (!root.classList.contains('reader-open')) openedFrom = { title: document.title };
+        load(a.href, true);
+      }
+    });
+    panel.querySelector('.reader-x').addEventListener('click', () => close());
+    shade.addEventListener('click', () => close());
+    addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('reader-open')) close(); });
+    addEventListener('popstate', e => {
+      if (e.state && e.state.reader) load(e.state.reader, false);
+      else close(true);
+    });
+  }
+
   /* ================= Essay contents and reading wheel =================
      A list of the essay's chapters on the left (from its h2s, or h3s if it has no h2s), with the
      current one marked, and a small wheel above it that fills as you read and closes into a solid
