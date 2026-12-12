@@ -55,8 +55,8 @@
   }
 
   /* ================= About =================
-     A layer over the page. Opens from any link to #about; closes with the button,
-     Escape, or a click on the empty space around the text. */
+     A panel that slides down over the page. Opens from any link to #about; closes with the X,
+     Escape, or a click outside it. */
   const about = document.querySelector('dialog.about');
   if (about) {
     const open = () => { if (!about.open) about.showModal(); };
@@ -64,7 +64,14 @@
       if (!e.target.closest('a[href="#about"]')) return;
       e.preventDefault(); open();
     });
-    about.addEventListener('click', e => { if (!e.target.closest('p, dl')) about.close(); });
+    // Close with the X, Escape, or a click outside the panel; it slides back up as it goes.
+    const shut = () => {
+      if (!about.open || about.classList.contains('closing')) return;
+      about.classList.add('closing');
+      setTimeout(() => { about.classList.remove('closing'); about.close(); }, reduced ? 0 : 380);
+    };
+    about.addEventListener('click', e => { if (e.target === about || e.target.closest('.about-x')) shut(); });
+    about.addEventListener('cancel', e => { e.preventDefault(); shut(); });
     about.addEventListener('close', () => { if (location.hash === '#about') history.replaceState(null, '', location.pathname + location.search); });
     if (location.hash === '#about') open();
   }
@@ -126,7 +133,7 @@
       img.alt = ''; img.className = 'art-img'; img.decoding = 'async';
       if (!only) img.dataset.in = w;
       img.onload = () => { el.classList.add('has-' + w); img.classList.add('is-loaded'); if (el.dataset.artVideo) addVideo(el, w, img); if (el.dataset.artEyes !== undefined) addEyes(el, w, img); if (el.dataset.art === 'hero') addGaze(el, w, img); };
-      img.onerror = () => { if (++i < exts.length) img.src = `/art/${el.dataset.art}-${w}.${exts[i]}`; else img.remove(); };
+      img.onerror = () => { if (++i < exts.length) img.src = `/art/${el.dataset.art}-${w}.${exts[i]}`; else { img.remove(); el.classList.add('art-missing'); } };
       img.src = `/art/${el.dataset.art}-${w}.${exts[0]}`;
       el.prepend(img);
     }

@@ -441,20 +441,24 @@ html[data-world="artificial"] .piece[data-lead~="artificial"] .piece-title { fon
 /* ---------- About: a layer over the page ---------- */
 
 dialog.about {
-  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
-  overflow: auto; color: var(--ink); cursor: pointer;
-  background: var(--grain), var(--wash), var(--bg);   /* solid: nothing behind shows through */
+  position: fixed; inset: 0 0 auto 0; width: 100%; max-width: none; max-height: 92svh; margin: 0; padding: 0; border: 0;
+  overflow: auto; color: var(--ink);
+  background: var(--grain), var(--wash), var(--bg);
+  border-bottom: 1px solid var(--rule); box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
 }
-dialog.about::backdrop { background: none; }
-dialog.about[open] { animation: about-in .5s ease; }
-@keyframes about-in { from { opacity: 0; } }
-dialog.about .page { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 90px; padding-bottom: 90px; }
-dialog.about .page p, dialog.about .page dl { cursor: auto; }
-.about-close {
-  align-self: center; margin-top: 2.6rem; padding: .5rem 0 .35rem; background: none; border: 0; border-bottom: 1px solid var(--gold);
-  font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-space); text-transform: uppercase;
-  color: var(--ink); cursor: pointer;
+dialog.about::backdrop { background: rgba(0, 0, 0, .28); }
+dialog.about[open] { animation: about-down .55s cubic-bezier(.2, .8, .2, 1); }
+dialog.about.closing { animation: about-up .38s cubic-bezier(.6, 0, .8, .4) forwards; }
+@keyframes about-down { from { transform: translateY(-100%); } }
+@keyframes about-up { to { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { dialog.about[open], dialog.about.closing { animation: none; } }
+dialog.about .page { padding-top: clamp(56px, 9vh, 90px); padding-bottom: clamp(48px, 8vh, 80px); }
+.about-x {
+  position: sticky; top: 0; float: right; margin: 14px 18px -60px 0; z-index: 2;
+  width: 44px; height: 44px; border: 0; background: none; cursor: pointer;
+  font: 300 2.2rem/1 "Cormorant Garamond", serif; color: var(--ink-2);
 }
+.about-x:hover { color: var(--gold); }
 
 /* ---------- The inversion wipe ---------- */
 
@@ -708,3 +712,20 @@ html { scroll-behavior: smooth; }
   html.hero-follow main > section:not(.hero) { position: relative; z-index: 1; }
   html.hero-follow.is-scrolled .rail { opacity: 0; }
 }
+
+/* The hand-drawn medallion is only a fallback: it never shows unless the hero artwork fails to load,
+   so opening the site no longer flashes it before the artwork fades in. */
+.hero .pane .figure { visibility: hidden; }
+.hero .pane.art-missing .figure { visibility: visible; }
+
+/* ---------- The two lists: writing and research, newest first ---------- */
+.feed { list-style: none; margin: 0 auto; padding: 0 24px; max-width: 46rem; width: 100%; display: grid; gap: clamp(1.6rem, 4vh, 2.4rem); }
+.entry { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.4rem; align-items: center; text-decoration: none; color: var(--ink); }
+.entry-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 2px; background: var(--rule-soft); }
+.entry-img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85) sepia(.25); opacity: .9; transition: filter .4s, opacity .4s, transform .6s; }
+.entry-img:hover img { filter: none; opacity: 1; transform: scale(1.03); }
+.entry-body { display: grid; gap: .3rem; }
+.entry-title { font-family: "Cormorant Garamond", serif; font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.15; transition: color .2s; }
+.entry:hover .entry-title { color: var(--gold); }
+.entry-sub { color: var(--ink-2); font-size: .98rem; line-height: 1.45; font-style: italic; }
+@media (max-width: 760px) { .entry { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; } }

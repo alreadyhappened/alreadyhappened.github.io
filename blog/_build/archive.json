@@ -1,5 +1,683 @@
 [
  {
+  "id": 228464818,
+  "editor_v2": false,
+  "publication_id": 1470107,
+  "title": "Models speaking neuralese probably isn\u2019t the thing to be worried about",
+  "social_title": null,
+  "search_engine_title": null,
+  "search_engine_description": null,
+  "type": "newsletter",
+  "slug": "models-speaking-neuralese-probably",
+  "post_date": "2026-12-08T22:39:01.742Z",
+  "audience": "everyone",
+  "podcast_duration": null,
+  "video_upload_id": null,
+  "podcast_upload_id": null,
+  "write_comment_permissions": "everyone",
+  "should_send_free_preview": false,
+  "free_unlock_required": false,
+  "default_comment_sort": null,
+  "canonical_url": "https://www.alreadyhappened.xyz/p/models-speaking-neuralese-probably",
+  "section_id": null,
+  "top_exclusions": [],
+  "pins": [],
+  "is_section_pinned": false,
+  "section_slug": null,
+  "section_name": null,
+  "reactions": {
+   "\u2764": 5
+  },
+  "restacks": 2,
+  "restacked_post_id": null,
+  "restacked_post_slug": null,
+  "restacked_pub_name": null,
+  "restacked_pub_logo_url": null,
+  "subtitle": "you need something closer to a behavioural science",
+  "cover_image": "https://substackcdn.com/image/fetch/$s_!YL_Q!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png",
+  "cover_image_is_square": false,
+  "cover_image_is_explicit": false,
+  "podcast_url": null,
+  "videoUpload": null,
+  "podcastFields": null,
+  "podcast_preview_upload_id": null,
+  "podcastUpload": null,
+  "podcastPreviewUpload": null,
+  "voiceover_upload_id": null,
+  "voiceoverUpload": null,
+  "has_voiceover": false,
+  "description": "you need something closer to a behavioural science",
+  "body_json": null,
+  "body_html": null,
+  "has_dynamic_content": false,
+  "truncated_body_text": "Microsoft, this morning:",
+  "wordcount": 1568,
+  "post_preview_limit": null,
+  "language": "en",
+  "postTags": [],
+  "teaser_post_eligible": true,
+  "postCountryBlocks": [],
+  "disable_drop_cap": false,
+  "cover_image_crop": null,
+  "headlineTest": null,
+  "coverImagePalette": {
+   "Vibrant": {
+    "rgb": [
+     136.68,
+     126.47999999999999,
+     118.32
+    ],
+    "population": 0
+   },
+   "DarkVibrant": {
+    "rgb": [
+     71.0736,
+     65.7696,
+     61.526399999999995
+    ],
+    "population": 0
+   },
+   "LightVibrant": {
+    "rgb": [
+     193.4736,
+     188.16959999999997,
+     183.92639999999997
+    ],
+    "population": 0
+   },
+   "Muted": {
+    "rgb": [
+     118,
+     109,
+     97
+    ],
+    "population": 62
+   },
+   "DarkMuted": {
+    "rgb": [
+     67,
+     62,
+     58
+    ],
+    "population": 447
+   },
+   "LightMuted": {
+    "rgb": [
+     82.00800000000001,
+     75.88799999999998,
+     70.99199999999998
+    ],
+    "population": 0
+   }
+  },
+  "publishedBylines": [
+   {
+    "id": 91963798,
+    "name": "Stefan Kelly",
+    "handle": "alreadyhappened",
+    "photo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
+    "bio": "Psychology and technology in the prophetic perfect tense.",
+    "profile_set_up_at": "2023-02-07T17:19:21.740Z",
+    "reader_installed_at": "2023-04-02T21:44:45.007Z",
+    "publicationUsers": [
+     {
+      "id": 1435537,
+      "user_id": 91963798,
+      "publication_id": 1470107,
+      "role": "admin",
+      "public": true,
+      "is_primary": true,
+      "publication": {
+       "id": 1470107,
+       "name": "Already Happened",
+       "subdomain": "alreadyhappened",
+       "custom_domain": "www.alreadyhappened.xyz",
+       "custom_domain_optional": false,
+       "hero_text": "Psychology and technology in the prophetic perfect tense",
+       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/81a03e13-c105-4d94-96a5-4c0c1d956f8b_400x400.png",
+       "author_id": 91963798,
+       "primary_user_id": 91963798,
+       "theme_var_background_pop": "#2EE240",
+       "created_at": "2023-03-05T23:42:33.227Z",
+       "email_from_name": "Already Happened",
+       "copyright": "Stefan Kelly",
+       "founding_plan_name": null,
+       "community_enabled": true,
+       "invite_only": false,
+       "payments_state": "enabled",
+       "language": null,
+       "explicit": false,
+       "homepage_type": "magaziney",
+       "is_personal_mode": false,
+       "logo_url_wide": null
+      }
+     },
+     {
+      "id": 8162029,
+      "user_id": 91963798,
+      "publication_id": 7978644,
+      "role": "admin",
+      "public": true,
+      "is_primary": false,
+      "publication": {
+       "id": 7978644,
+       "name": "Already Priced In",
+       "subdomain": "stefankelly",
+       "custom_domain": null,
+       "custom_domain_optional": false,
+       "hero_text": "already happened's second blog",
+       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
+       "author_id": 91963798,
+       "primary_user_id": null,
+       "theme_var_background_pop": "#FF6719",
+       "created_at": "2026-02-10T22:58:31.950Z",
+       "email_from_name": null,
+       "copyright": "Stefan Kelly",
+       "founding_plan_name": null,
+       "community_enabled": true,
+       "invite_only": false,
+       "payments_state": "disabled",
+       "language": null,
+       "explicit": false,
+       "homepage_type": "newspaper",
+       "is_personal_mode": false,
+       "logo_url_wide": null
+      }
+     }
+    ],
+    "twitter_screen_name": "StefanKelly",
+    "is_guest": false,
+    "bestseller_tier": null,
+    "status": {
+     "bestsellerTier": null,
+     "subscriberTier": null,
+     "leaderboard": null,
+     "vip": false,
+     "badge": null,
+     "subscriber": null
+    }
+   }
+  ],
+  "reaction": null,
+  "reaction_count": 5,
+  "comment_count": 5,
+  "child_comment_count": 1,
+  "audio_items": [
+   {
+    "post_id": 228464818,
+    "voice_id": "en-US-CoraMultilingualNeural",
+    "audio_url": "https://substack-video.s3.amazonaws.com/video_upload/post/228464818/tts/0de9e7ba-f9b4-42f9-80c9-06ca0074077d/en-US-CoraMultilingualNeural.mp3",
+    "type": "tts",
+    "status": "completed"
+   }
+  ],
+  "is_geoblocked": false,
+  "is_editor_preview": false,
+  "hasCashtag": false
+ },
+ {
+  "id": 227543936,
+  "editor_v2": false,
+  "publication_id": 1470107,
+  "title": "Weird apartment lobby near London Fields",
+  "social_title": null,
+  "search_engine_title": null,
+  "search_engine_description": null,
+  "type": "newsletter",
+  "slug": "weird-apartment-lobby-near-london",
+  "post_date": "2026-12-02T19:12:37.273Z",
+  "audience": "everyone",
+  "podcast_duration": null,
+  "video_upload_id": null,
+  "podcast_upload_id": null,
+  "write_comment_permissions": "everyone",
+  "should_send_free_preview": false,
+  "free_unlock_required": false,
+  "default_comment_sort": null,
+  "canonical_url": "https://www.alreadyhappened.xyz/p/weird-apartment-lobby-near-london",
+  "section_id": null,
+  "top_exclusions": [],
+  "pins": [],
+  "is_section_pinned": false,
+  "section_slug": null,
+  "section_name": null,
+  "reactions": {
+   "\u2764": 7
+  },
+  "restacks": 2,
+  "restacked_post_id": null,
+  "restacked_post_slug": null,
+  "restacked_pub_name": null,
+  "restacked_pub_logo_url": null,
+  "subtitle": "we are human/after all/much in common/after all",
+  "cover_image": "https://substackcdn.com/image/fetch/$s_!-fni!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd524980b-3282-45d0-9a3e-915f375882b3_5712x4284.heic",
+  "cover_image_is_square": false,
+  "cover_image_is_explicit": false,
+  "podcast_url": null,
+  "videoUpload": null,
+  "podcastFields": null,
+  "podcast_preview_upload_id": null,
+  "podcastUpload": null,
+  "podcastPreviewUpload": null,
+  "voiceover_upload_id": null,
+  "voiceoverUpload": null,
+  "has_voiceover": false,
+  "description": "we are human/after all/much in common/after all",
+  "body_json": null,
+  "body_html": null,
+  "has_dynamic_content": false,
+  "truncated_body_text": "Walked past this apartment building today with a glass door that lets you see the full ground entrance. Wasn\u2019t that familiar with the street I was on but had a feeling I\u2019d been there before. When I looked through that door I knew I was right. I\u2019d definitely walked through that room before and used that lift in the back right. Threw the building name int\u2026",
+  "wordcount": 3459,
+  "post_preview_limit": null,
+  "language": "en",
+  "postTags": [
+   {
+    "id": "57196eb2-da6a-4b42-8df0-3f25279e74af",
+    "publication_id": 1470107,
+    "name": "AI",
+    "slug": "ai",
+    "hidden": false
+   }
+  ],
+  "teaser_post_eligible": true,
+  "postCountryBlocks": [],
+  "disable_drop_cap": false,
+  "cover_image_crop": null,
+  "headlineTest": null,
+  "coverImagePalette": {
+   "Vibrant": {
+    "rgb": [
+     198,
+     67,
+     4
+    ],
+    "population": 24
+   },
+   "DarkVibrant": {
+    "rgb": [
+     130,
+     38,
+     6
+    ],
+    "population": 500
+   },
+   "LightVibrant": {
+    "rgb": [
+     223,
+     201,
+     168
+    ],
+    "population": 509
+   },
+   "Muted": {
+    "rgb": [
+     145,
+     128,
+     114
+    ],
+    "population": 416
+   },
+   "DarkMuted": {
+    "rgb": [
+     61,
+     74,
+     87
+    ],
+    "population": 41
+   },
+   "LightMuted": {
+    "rgb": [
+     212,
+     187,
+     156
+    ],
+    "population": 465
+   }
+  },
+  "publishedBylines": [
+   {
+    "id": 91963798,
+    "name": "Stefan Kelly",
+    "handle": "alreadyhappened",
+    "photo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
+    "bio": "Psychology and technology in the prophetic perfect tense.",
+    "profile_set_up_at": "2023-02-07T17:19:21.740Z",
+    "reader_installed_at": "2023-04-02T21:44:45.007Z",
+    "publicationUsers": [
+     {
+      "id": 1435537,
+      "user_id": 91963798,
+      "publication_id": 1470107,
+      "role": "admin",
+      "public": true,
+      "is_primary": true,
+      "publication": {
+       "id": 1470107,
+       "name": "Already Happened",
+       "subdomain": "alreadyhappened",
+       "custom_domain": "www.alreadyhappened.xyz",
+       "custom_domain_optional": false,
+       "hero_text": "Psychology and technology in the prophetic perfect tense",
+       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/81a03e13-c105-4d94-96a5-4c0c1d956f8b_400x400.png",
+       "author_id": 91963798,
+       "primary_user_id": 91963798,
+       "theme_var_background_pop": "#2EE240",
+       "created_at": "2023-03-05T23:42:33.227Z",
+       "email_from_name": "Already Happened",
+       "copyright": "Stefan Kelly",
+       "founding_plan_name": null,
+       "community_enabled": true,
+       "invite_only": false,
+       "payments_state": "enabled",
+       "language": null,
+       "explicit": false,
+       "homepage_type": "magaziney",
+       "is_personal_mode": false,
+       "logo_url_wide": null
+      }
+     },
+     {
+      "id": 8162029,
+      "user_id": 91963798,
+      "publication_id": 7978644,
+      "role": "admin",
+      "public": true,
+      "is_primary": false,
+      "publication": {
+       "id": 7978644,
+       "name": "Already Priced In",
+       "subdomain": "stefankelly",
+       "custom_domain": null,
+       "custom_domain_optional": false,
+       "hero_text": "already happened's second blog",
+       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
+       "author_id": 91963798,
+       "primary_user_id": null,
+       "theme_var_background_pop": "#FF6719",
+       "created_at": "2026-02-10T22:58:31.950Z",
+       "email_from_name": null,
+       "copyright": "Stefan Kelly",
+       "founding_plan_name": null,
+       "community_enabled": true,
+       "invite_only": false,
+       "payments_state": "disabled",
+       "language": null,
+       "explicit": false,
+       "homepage_type": "newspaper",
+       "is_personal_mode": false,
+       "logo_url_wide": null
+      }
+     }
+    ],
+    "twitter_screen_name": "StefanKelly",
+    "is_guest": false,
+    "bestseller_tier": null,
+    "status": {
+     "bestsellerTier": null,
+     "subscriberTier": null,
+     "leaderboard": null,
+     "vip": false,
+     "badge": null,
+     "subscriber": null
+    }
+   }
+  ],
+  "reaction": null,
+  "reaction_count": 7,
+  "comment_count": 2,
+  "child_comment_count": 2,
+  "audio_items": [
+   {
+    "post_id": 227543936,
+    "voice_id": "en-US-CoraMultilingualNeural",
+    "audio_url": "https://substack-video.s3.amazonaws.com/video_upload/post/227543936/tts/f2be1f03-a755-491f-a272-1ad9dafbd6c2/en-US-CoraMultilingualNeural.mp3",
+    "type": "tts",
+    "status": "completed"
+   }
+  ],
+  "is_geoblocked": false,
+  "is_editor_preview": false,
+  "hasCashtag": false
+ },
+ {
+  "id": 225837255,
+  "editor_v2": false,
+  "publication_id": 1470107,
+  "title": "I analysed 58,406 portraits to see what they say about the mind",
+  "social_title": null,
+  "search_engine_title": "I analysed 58,406 portraits to see what they say about the mind",
+  "search_engine_description": null,
+  "type": "newsletter",
+  "slug": "i-analysed-58406-portraits-to-see",
+  "post_date": "2026-11-23T02:40:08.370Z",
+  "audience": "everyone",
+  "podcast_duration": null,
+  "video_upload_id": null,
+  "podcast_upload_id": null,
+  "write_comment_permissions": "everyone",
+  "should_send_free_preview": false,
+  "free_unlock_required": false,
+  "default_comment_sort": null,
+  "canonical_url": "https://www.alreadyhappened.xyz/p/i-analysed-58406-portraits-to-see",
+  "section_id": null,
+  "top_exclusions": [],
+  "pins": [],
+  "is_section_pinned": false,
+  "section_slug": null,
+  "section_name": null,
+  "reactions": {
+   "\u2764": 4
+  },
+  "restacks": 2,
+  "restacked_post_id": null,
+  "restacked_post_slug": null,
+  "restacked_pub_name": null,
+  "restacked_pub_logo_url": null,
+  "subtitle": "you won\u2019t believe number 37,842",
+  "cover_image": "https://substackcdn.com/image/fetch/$s_!cjLn!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F12781a9d-abee-4267-82dd-afbc412960fd_2400x2100.png",
+  "cover_image_is_square": false,
+  "cover_image_is_explicit": false,
+  "podcast_url": null,
+  "videoUpload": null,
+  "podcastFields": {
+   "post_id": 225837255,
+   "podcast_episode_number": null,
+   "podcast_season_number": null,
+   "podcast_episode_type": null,
+   "should_syndicate_to_other_feed": null,
+   "syndicate_to_section_id": null,
+   "hide_from_feed": false,
+   "free_podcast_url": null,
+   "free_podcast_duration": null,
+   "preview_contains_ad": false,
+   "was_imported_self_serve_sync": false,
+   "draft_free_podcast_url": null,
+   "draft_free_podcast_duration": null
+  },
+  "podcast_preview_upload_id": null,
+  "podcastUpload": null,
+  "podcastPreviewUpload": null,
+  "voiceover_upload_id": null,
+  "voiceoverUpload": null,
+  "has_voiceover": false,
+  "description": "you won\u2019t believe number 37,842",
+  "body_json": null,
+  "body_html": null,
+  "has_dynamic_content": false,
+  "truncated_body_text": "Ok, ok. Claude and I analysed them.",
+  "wordcount": 4911,
+  "post_preview_limit": null,
+  "language": "en",
+  "postTags": [
+   {
+    "id": "3a0b6553-49e7-4f07-9364-dec0a8489cfb",
+    "publication_id": 1470107,
+    "name": "Psychology",
+    "slug": "psychology",
+    "hidden": false
+   }
+  ],
+  "teaser_post_eligible": true,
+  "postCountryBlocks": [],
+  "disable_drop_cap": false,
+  "cover_image_crop": null,
+  "headlineTest": null,
+  "coverImagePalette": {
+   "Vibrant": {
+    "rgb": [
+     199,
+     139,
+     48
+    ],
+    "population": 83
+   },
+   "DarkVibrant": {
+    "rgb": [
+     111,
+     64,
+     17
+    ],
+    "population": 55
+   },
+   "LightVibrant": {
+    "rgb": [
+     231,
+     183,
+     141
+    ],
+    "population": 43
+   },
+   "Muted": {
+    "rgb": [
+     144,
+     112,
+     81
+    ],
+    "population": 352
+   },
+   "DarkMuted": {
+    "rgb": [
+     81,
+     59,
+     42
+    ],
+    "population": 393
+   },
+   "LightMuted": {
+    "rgb": [
+     195,
+     167,
+     144
+    ],
+    "population": 394
+   }
+  },
+  "publishedBylines": [
+   {
+    "id": 91963798,
+    "name": "Stefan Kelly",
+    "handle": "alreadyhappened",
+    "photo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
+    "bio": "Psychology and technology in the prophetic perfect tense.",
+    "profile_set_up_at": "2023-02-07T17:19:21.740Z",
+    "reader_installed_at": "2023-04-02T21:44:45.007Z",
+    "publicationUsers": [
+     {
+      "id": 1435537,
+      "user_id": 91963798,
+      "publication_id": 1470107,
+      "role": "admin",
+      "public": true,
+      "is_primary": true,
+      "publication": {
+       "id": 1470107,
+       "name": "Already Happened",
+       "subdomain": "alreadyhappened",
+       "custom_domain": "www.alreadyhappened.xyz",
+       "custom_domain_optional": false,
+       "hero_text": "Psychology and technology in the prophetic perfect tense",
+       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/81a03e13-c105-4d94-96a5-4c0c1d956f8b_400x400.png",
+       "author_id": 91963798,
+       "primary_user_id": 91963798,
+       "theme_var_background_pop": "#2EE240",
+       "created_at": "2023-03-05T23:42:33.227Z",
+       "email_from_name": "Already Happened",
+       "copyright": "Stefan Kelly",
+       "founding_plan_name": null,
+       "community_enabled": true,
+       "invite_only": false,
+       "payments_state": "enabled",
+       "language": null,
+       "explicit": false,
+       "homepage_type": "magaziney",
+       "is_personal_mode": false,
+       "logo_url_wide": null
+      }
+     },
+     {
+      "id": 8162029,
+      "user_id": 91963798,
+      "publication_id": 7978644,
+      "role": "admin",
+      "public": true,
+      "is_primary": false,
+      "publication": {
+       "id": 7978644,
+       "name": "Already Priced In",
+       "subdomain": "stefankelly",
+       "custom_domain": null,
+       "custom_domain_optional": false,
+       "hero_text": "already happened's second blog",
+       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
+       "author_id": 91963798,
+       "primary_user_id": null,
+       "theme_var_background_pop": "#FF6719",
+       "created_at": "2026-02-10T22:58:31.950Z",
+       "email_from_name": null,
+       "copyright": "Stefan Kelly",
+       "founding_plan_name": null,
+       "community_enabled": true,
+       "invite_only": false,
+       "payments_state": "disabled",
+       "language": null,
+       "explicit": false,
+       "homepage_type": "newspaper",
+       "is_personal_mode": false,
+       "logo_url_wide": null
+      }
+     }
+    ],
+    "twitter_screen_name": "StefanKelly",
+    "is_guest": false,
+    "bestseller_tier": null,
+    "status": {
+     "bestsellerTier": null,
+     "subscriberTier": null,
+     "leaderboard": null,
+     "vip": false,
+     "badge": null,
+     "subscriber": null
+    }
+   }
+  ],
+  "reaction": null,
+  "reaction_count": 4,
+  "comment_count": 0,
+  "child_comment_count": 0,
+  "audio_items": [
+   {
+    "post_id": 225837255,
+    "voice_id": "en-US-CoraMultilingualNeural",
+    "audio_url": "https://substack-video.s3.amazonaws.com/video_upload/post/225837255/tts/66953d73-c0af-4d7e-ae0f-5d20efd1406f/en-US-CoraMultilingualNeural.mp3",
+    "type": "tts",
+    "status": "completed"
+   }
+  ],
+  "is_geoblocked": false,
+  "is_editor_preview": false,
+  "hasCashtag": false
+ },
+ {
   "id": 224911593,
   "editor_v2": false,
   "publication_id": 1470107,
@@ -26,9 +704,9 @@
   "section_slug": null,
   "section_name": null,
   "reactions": {
-   "\u2764": 5
+   "\u2764": 10
   },
-  "restacks": 0,
+  "restacks": 1,
   "restacked_post_id": null,
   "restacked_post_slug": null,
   "restacked_pub_name": null,
@@ -221,7 +899,7 @@
    }
   ],
   "reaction": null,
-  "reaction_count": 5,
+  "reaction_count": 10,
   "comment_count": 1,
   "child_comment_count": 1,
   "audio_items": [
@@ -229,236 +907,6 @@
     "post_id": 224911593,
     "voice_id": "en-US-CoraMultilingualNeural",
     "audio_url": "https://substack-video.s3.amazonaws.com/video_upload/post/224911593/tts/501a41b9-e2c0-47ee-badc-a24fb6cdac2e/en-US-CoraMultilingualNeural.mp3",
-    "type": "tts",
-    "status": "completed"
-   }
-  ],
-  "is_geoblocked": false,
-  "is_editor_preview": false,
-  "hasCashtag": false
- },
- {
-  "id": 217852188,
-  "editor_v2": false,
-  "publication_id": 1470107,
-  "title": "A potted history of variation in everyday ontology in the conscious experience of humans",
-  "social_title": null,
-  "search_engine_title": null,
-  "search_engine_description": null,
-  "type": "newsletter",
-  "slug": "a-potted-history-of-variation-in",
-  "post_date": "2026-09-28T15:53:05.471Z",
-  "audience": "everyone",
-  "podcast_duration": null,
-  "video_upload_id": null,
-  "podcast_upload_id": null,
-  "write_comment_permissions": "everyone",
-  "should_send_free_preview": false,
-  "free_unlock_required": false,
-  "default_comment_sort": null,
-  "canonical_url": "https://www.alreadyhappened.xyz/p/a-potted-history-of-variation-in",
-  "section_id": null,
-  "top_exclusions": [],
-  "pins": [],
-  "is_section_pinned": false,
-  "section_slug": null,
-  "section_name": null,
-  "reactions": {
-   "\u2764": 4
-  },
-  "restacks": 2,
-  "restacked_post_id": null,
-  "restacked_post_slug": null,
-  "restacked_pub_name": null,
-  "restacked_pub_logo_url": null,
-  "subtitle": "catchy title bro",
-  "cover_image": "https://substackcdn.com/image/fetch/$s_!E6Xu!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb828d3ba-e9f8-4ef8-b147-f1eaff887625_1672x941.png",
-  "cover_image_is_square": false,
-  "cover_image_is_explicit": false,
-  "podcast_url": null,
-  "videoUpload": null,
-  "podcastFields": {
-   "post_id": 217852188,
-   "podcast_episode_number": null,
-   "podcast_season_number": null,
-   "podcast_episode_type": null,
-   "should_syndicate_to_other_feed": null,
-   "syndicate_to_section_id": null,
-   "hide_from_feed": false,
-   "free_podcast_url": null,
-   "free_podcast_duration": null,
-   "preview_contains_ad": false,
-   "was_imported_self_serve_sync": false,
-   "draft_free_podcast_url": null,
-   "draft_free_podcast_duration": null
-  },
-  "podcast_preview_upload_id": null,
-  "podcastUpload": null,
-  "podcastPreviewUpload": null,
-  "voiceover_upload_id": null,
-  "voiceoverUpload": null,
-  "has_voiceover": false,
-  "description": "catchy title bro",
-  "body_json": null,
-  "body_html": null,
-  "has_dynamic_content": false,
-  "truncated_body_text": "(this is the fourth of a series of posts. this can be read standalone, but linking parts 1,2 and 3.)",
-  "wordcount": 3621,
-  "post_preview_limit": null,
-  "language": "en",
-  "postTags": [],
-  "teaser_post_eligible": true,
-  "postCountryBlocks": [],
-  "disable_drop_cap": false,
-  "cover_image_crop": null,
-  "headlineTest": null,
-  "coverImagePalette": {
-   "Vibrant": {
-    "rgb": [
-     132,
-     154,
-     208
-    ],
-    "population": 158
-   },
-   "DarkVibrant": {
-    "rgb": [
-     79,
-     10,
-     17
-    ],
-    "population": 519
-   },
-   "LightVibrant": {
-    "rgb": [
-     210,
-     162,
-     212
-    ],
-    "population": 106
-   },
-   "Muted": {
-    "rgb": [
-     156,
-     84,
-     124
-    ],
-    "population": 1
-   },
-   "DarkMuted": {
-    "rgb": [
-     80,
-     49,
-     56
-    ],
-    "population": 27
-   },
-   "LightMuted": {
-    "rgb": [
-     193,
-     147,
-     189
-    ],
-    "population": 517
-   }
-  },
-  "publishedBylines": [
-   {
-    "id": 91963798,
-    "name": "Stefan Kelly",
-    "handle": "alreadyhappened",
-    "photo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
-    "bio": "Psychology and technology in the prophetic perfect tense.",
-    "profile_set_up_at": "2023-02-07T17:19:21.740Z",
-    "reader_installed_at": "2023-04-02T21:44:45.007Z",
-    "publicationUsers": [
-     {
-      "id": 1435537,
-      "user_id": 91963798,
-      "publication_id": 1470107,
-      "role": "admin",
-      "public": true,
-      "is_primary": true,
-      "publication": {
-       "id": 1470107,
-       "name": "Already Happened",
-       "subdomain": "alreadyhappened",
-       "custom_domain": "www.alreadyhappened.xyz",
-       "custom_domain_optional": false,
-       "hero_text": "Psychology and technology in the prophetic perfect tense",
-       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/81a03e13-c105-4d94-96a5-4c0c1d956f8b_400x400.png",
-       "author_id": 91963798,
-       "primary_user_id": 91963798,
-       "theme_var_background_pop": "#2EE240",
-       "created_at": "2023-03-05T23:42:33.227Z",
-       "email_from_name": "Already Happened",
-       "copyright": "Stefan Kelly",
-       "founding_plan_name": null,
-       "community_enabled": true,
-       "invite_only": false,
-       "payments_state": "enabled",
-       "language": null,
-       "explicit": false,
-       "homepage_type": "magaziney",
-       "is_personal_mode": false,
-       "logo_url_wide": null
-      }
-     },
-     {
-      "id": 8162029,
-      "user_id": 91963798,
-      "publication_id": 7978644,
-      "role": "admin",
-      "public": true,
-      "is_primary": false,
-      "publication": {
-       "id": 7978644,
-       "name": "Already Priced In",
-       "subdomain": "stefankelly",
-       "custom_domain": null,
-       "custom_domain_optional": false,
-       "hero_text": "already happened's second blog",
-       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
-       "author_id": 91963798,
-       "primary_user_id": null,
-       "theme_var_background_pop": "#FF6719",
-       "created_at": "2026-02-10T22:58:31.950Z",
-       "email_from_name": null,
-       "copyright": "Stefan Kelly",
-       "founding_plan_name": null,
-       "community_enabled": true,
-       "invite_only": false,
-       "payments_state": "disabled",
-       "language": null,
-       "explicit": false,
-       "homepage_type": "newspaper",
-       "is_personal_mode": false,
-       "logo_url_wide": null
-      }
-     }
-    ],
-    "twitter_screen_name": "StefanKelly",
-    "is_guest": false,
-    "bestseller_tier": null,
-    "status": {
-     "bestsellerTier": null,
-     "subscriberTier": null,
-     "leaderboard": null,
-     "vip": false,
-     "badge": null,
-     "subscriber": null
-    }
-   }
-  ],
-  "reaction": null,
-  "reaction_count": 4,
-  "comment_count": 1,
-  "child_comment_count": 1,
-  "audio_items": [
-   {
-    "post_id": 217852188,
-    "voice_id": "en-US-CoraMultilingualNeural",
-    "audio_url": "https://substack-video.s3.amazonaws.com/video_upload/post/217852188/tts/019a5b1b-a635-49f1-b479-c40dd38a4b03/en-US-CoraMultilingualNeural.mp3",
     "type": "tts",
     "status": "completed"
    }
@@ -540,6 +988,7 @@
    "copyright_infringement": null,
    "src_media_upload_id": null,
    "live_stream_id": null,
+   "processing_error": null,
    "transcription": null,
    "extractedAudio": {
     "id": "6932862c-6789-4534-b52d-fba0ddadbc27",
@@ -569,6 +1018,7 @@
     "copyright_infringement": null,
     "src_media_upload_id": "59b2c160-38e3-432a-bdbb-2d95e607fed5",
     "live_stream_id": null,
+    "processing_error": null,
     "transcription": {
      "media_upload_id": "6932862c-6789-4534-b52d-fba0ddadbc27",
      "created_at": "2026-09-24T20:31:06.526Z",
@@ -587,12 +1037,12 @@
       }
      },
      "language": null,
-     "cdn_url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/transcription.json?Expires=1795140302&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=Uct8W0ScdsEuHkjrED-fFxIpyGRsFQ2lKPMR9314e-IwUxPNQYtPOo~112hrcjKdT9BlUphr4eekbxiBU0Jd5tdTRCD6gqsUJji6IpCyAu~cmJv~WM71Dre8vvJBkkzq2HHs~ZrM0fXH7D2mFPfZ9mFeKqNleA4-cIbb6~ZXq0wX6zbY2PwdHaD2h8zQndjgiSdKdTMoYfOQcslFdJjqskg5usZ-qUpXVSW2xNjEnm8AgEZf38WIpw9Sc7abU8XqpnnWaObNfViBjHvJdhiFv168KdOFu-N3DSP0XlLPmpF2gU7j0CVlR9QYUNTRttzKjQvOEPH1jKnfA9~j2jYJEg__",
-     "cdn_unaligned_url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/unaligned_transcription.json?Expires=1795140302&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=DTXof1TgksRNV1BkQV8pXad-9BcMGHJ9vRXav14tBRwOHf1HdKs9w6W7y1xqc1~6mygLVrn0QK7nr5HyviVXyr7803PacjRBQ2J7DnljQNWfkC9Bkdgbur-XIliWbRMVTqLEx6qCV6WWCzkEUZnw6wUMdUCNTuhfivsnB0avkXxI7LEcEb4HD-hP8QPNs8hs7y1EllzX~COciLaN-JCP~SkOgUF4sW0BsNxglhhZm1rStojZ~iLkOnB~K95GyMuLYcYvx1mwM2oseU39pvABaNfDKX-4QQxrtP2O2uzU8XB67mWIsUclLN5bNaqa98cIV-aUJTgRwF4P6cmAA5eJfA__",
+     "cdn_url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/transcription.json?Expires=1797598109&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=gp7auX9Op0tvXHUwAamYI7NRIVeoWliVpzVoQ2EOc1WQdru-s99d4gEtRCuSCIqYKSgevmmLXfoZRbGv5GIpDLyKJk-bJ1026U7MYwRDIKUvJGRrFZM7o1K7UNTCdlTGz0W~7D6kswIgSLYvv5i7Epzg4TyUPd25o4ma5WVJ1oDioEZmOdSgjtGY~g2nT02JqKqJAT3v0QunKWPJt0U5ncqbQClmHmZD~HCQs-nQsoyiItmAK7MXJwTXD1FeVq~hE6q3nG8z2gD6gk3kYbkpD1wMCX~5On~LxRnKHnIa7QCDh~mvFOsWkj7IlZjN08CPJ0PyVlFyfyZyaD2PxjzYng__",
+     "cdn_unaligned_url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/unaligned_transcription.json?Expires=1797598109&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=LEQmxjvD487IcLb7PM3SiZzWcB2pTqWNVL7h-C96P6M3y37iwkqMP7~ZguCn2KjJAOkECoQF66Ps3-KKMm2L8gs9n0Chk5PQKDCRH~ql9HzOP6ou0sfKLUNh9ZDBzMixpeyRiZMBd~4KoxSDPnPPGInlfeOvBzUxXlcCSodr7VAr1wqqdftKDTXbpKftKOBGqDWXGyX2Ajtd49ftu~RSoUrCdy4LOyTZl4JA1S~fdqwVqLEftRVKIUPARkUIbhS3AtnZF3~wiOHZBfsJu-NUL0kNHpAV-KNmWYFCUAkaSPmb459MpvMk1Aa-G8sH5YFhsL5dJGkyaERPNlvV65taXg__",
      "signed_captions": [
       {
        "language": "en",
-       "url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/en.vtt?Expires=1795140302&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=JsYX1ouLaQZHUPczwjDP21XKyT5OD8vNaNmCrD72hC8VpjqTA5yvBxIDbRCNDRC3QpuWWvtXP03wZv0Nk1rcktkOPgg8EmL8cMM2c-pHky8pHAVhaTUh7OFCN50EPE-FFcm35496OAFqIU6OEt~YvrYmBx2V-28P2NWbDr68pGM9MuqnSNVPqOBrX-jGHKFR4l2hw8~s59Ixb4BVuYRxj58ZTmndhJlaBYjvvr9xWY7EzH16-A4H5~g4Dux5Oju2N79tCrlIDBnfFlYcadI1bpRqDir6F7tyxejKqE59bLayHwKpQLuXkhAwnl3bKpWP6KCeVdFy6iAP18SBdFJuyA__",
+       "url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/en.vtt?Expires=1797598109&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=BaLfU7DSq4BJNc0PQN2WgeJD8aJSTNxvWZ0Irq40G88vtJPGyxv4Yj-EFHOWWX3VcJaY9q8f1OR0tf5LoHJOXQQfAOgUhlC5xS6no0dQw~pkSCOaAQKLd9OBUrRKYhcRPV9yRELV3fWMkmvJpQYojn0pKFrHvx5y3SMaONFzZJKXL~d~nfhi4DC1IsuONDsdo33P4J75KSB6yrXmWaNLvbN9-fPq-iBeVcPLdE1HTAjuw5GxlOIbvEGjtfxQM~F-AYb03YCyYfRTYTL7DesTheZBr61L280m4Aj3nSgc0VnGnV2SSgTTnWHhO1cBy~mstNRXTUGPxMhxX3zgX4Akfw__",
        "original": true
       }
      ]
@@ -643,6 +1093,7 @@
    "copyright_infringement": null,
    "src_media_upload_id": "59b2c160-38e3-432a-bdbb-2d95e607fed5",
    "live_stream_id": null,
+   "processing_error": null,
    "transcription": {
     "media_upload_id": "6932862c-6789-4534-b52d-fba0ddadbc27",
     "created_at": "2026-09-24T20:31:06.526Z",
@@ -661,12 +1112,12 @@
      }
     },
     "language": null,
-    "cdn_url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/transcription.json?Expires=1795140302&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=Uct8W0ScdsEuHkjrED-fFxIpyGRsFQ2lKPMR9314e-IwUxPNQYtPOo~112hrcjKdT9BlUphr4eekbxiBU0Jd5tdTRCD6gqsUJji6IpCyAu~cmJv~WM71Dre8vvJBkkzq2HHs~ZrM0fXH7D2mFPfZ9mFeKqNleA4-cIbb6~ZXq0wX6zbY2PwdHaD2h8zQndjgiSdKdTMoYfOQcslFdJjqskg5usZ-qUpXVSW2xNjEnm8AgEZf38WIpw9Sc7abU8XqpnnWaObNfViBjHvJdhiFv168KdOFu-N3DSP0XlLPmpF2gU7j0CVlR9QYUNTRttzKjQvOEPH1jKnfA9~j2jYJEg__",
-    "cdn_unaligned_url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/unaligned_transcription.json?Expires=1795140302&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=DTXof1TgksRNV1BkQV8pXad-9BcMGHJ9vRXav14tBRwOHf1HdKs9w6W7y1xqc1~6mygLVrn0QK7nr5HyviVXyr7803PacjRBQ2J7DnljQNWfkC9Bkdgbur-XIliWbRMVTqLEx6qCV6WWCzkEUZnw6wUMdUCNTuhfivsnB0avkXxI7LEcEb4HD-hP8QPNs8hs7y1EllzX~COciLaN-JCP~SkOgUF4sW0BsNxglhhZm1rStojZ~iLkOnB~K95GyMuLYcYvx1mwM2oseU39pvABaNfDKX-4QQxrtP2O2uzU8XB67mWIsUclLN5bNaqa98cIV-aUJTgRwF4P6cmAA5eJfA__",
+    "cdn_url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/transcription.json?Expires=1797598109&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=gp7auX9Op0tvXHUwAamYI7NRIVeoWliVpzVoQ2EOc1WQdru-s99d4gEtRCuSCIqYKSgevmmLXfoZRbGv5GIpDLyKJk-bJ1026U7MYwRDIKUvJGRrFZM7o1K7UNTCdlTGz0W~7D6kswIgSLYvv5i7Epzg4TyUPd25o4ma5WVJ1oDioEZmOdSgjtGY~g2nT02JqKqJAT3v0QunKWPJt0U5ncqbQClmHmZD~HCQs-nQsoyiItmAK7MXJwTXD1FeVq~hE6q3nG8z2gD6gk3kYbkpD1wMCX~5On~LxRnKHnIa7QCDh~mvFOsWkj7IlZjN08CPJ0PyVlFyfyZyaD2PxjzYng__",
+    "cdn_unaligned_url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/unaligned_transcription.json?Expires=1797598109&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=LEQmxjvD487IcLb7PM3SiZzWcB2pTqWNVL7h-C96P6M3y37iwkqMP7~ZguCn2KjJAOkECoQF66Ps3-KKMm2L8gs9n0Chk5PQKDCRH~ql9HzOP6ou0sfKLUNh9ZDBzMixpeyRiZMBd~4KoxSDPnPPGInlfeOvBzUxXlcCSodr7VAr1wqqdftKDTXbpKftKOBGqDWXGyX2Ajtd49ftu~RSoUrCdy4LOyTZl4JA1S~fdqwVqLEftRVKIUPARkUIbhS3AtnZF3~wiOHZBfsJu-NUL0kNHpAV-KNmWYFCUAkaSPmb459MpvMk1Aa-G8sH5YFhsL5dJGkyaERPNlvV65taXg__",
     "signed_captions": [
      {
       "language": "en",
-      "url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/en.vtt?Expires=1795140302&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=JsYX1ouLaQZHUPczwjDP21XKyT5OD8vNaNmCrD72hC8VpjqTA5yvBxIDbRCNDRC3QpuWWvtXP03wZv0Nk1rcktkOPgg8EmL8cMM2c-pHky8pHAVhaTUh7OFCN50EPE-FFcm35496OAFqIU6OEt~YvrYmBx2V-28P2NWbDr68pGM9MuqnSNVPqOBrX-jGHKFR4l2hw8~s59Ixb4BVuYRxj58ZTmndhJlaBYjvvr9xWY7EzH16-A4H5~g4Dux5Oju2N79tCrlIDBnfFlYcadI1bpRqDir6F7tyxejKqE59bLayHwKpQLuXkhAwnl3bKpWP6KCeVdFy6iAP18SBdFJuyA__",
+      "url": "https://substackcdn.com/video_upload/post/217291113/6932862c-6789-4534-b52d-fba0ddadbc27/1790281877/en.vtt?Expires=1797598109&Key-Pair-Id=APKAIVDA3NPSMPSPESQQ&Signature=BaLfU7DSq4BJNc0PQN2WgeJD8aJSTNxvWZ0Irq40G88vtJPGyxv4Yj-EFHOWWX3VcJaY9q8f1OR0tf5LoHJOXQQfAOgUhlC5xS6no0dQw~pkSCOaAQKLd9OBUrRKYhcRPV9yRELV3fWMkmvJpQYojn0pKFrHvx5y3SMaONFzZJKXL~d~nfhi4DC1IsuONDsdo33P4J75KSB6yrXmWaNLvbN9-fPq-iBeVcPLdE1HTAjuw5GxlOIbvEGjtfxQM~F-AYb03YCyYfRTYTL7DesTheZBr61L280m4Aj3nSgc0VnGnV2SSgTTnWHhO1cBy~mstNRXTUGPxMhxX3zgX4Akfw__",
       "original": true
      }
     ]
@@ -845,257 +1296,6 @@
   "hasCashtag": false
  },
  {
-  "id": 217070069,
-  "editor_v2": false,
-  "publication_id": 1470107,
-  "title": "How to keep the infinite at bay",
-  "social_title": "How to keep the infinite at bay",
-  "search_engine_title": null,
-  "search_engine_description": null,
-  "type": "newsletter",
-  "slug": "how-to-keep-the-infinite-at-bay",
-  "post_date": "2026-09-23T13:09:27.558Z",
-  "audience": "everyone",
-  "podcast_duration": null,
-  "video_upload_id": null,
-  "podcast_upload_id": null,
-  "write_comment_permissions": "everyone",
-  "should_send_free_preview": false,
-  "free_unlock_required": false,
-  "default_comment_sort": null,
-  "canonical_url": "https://www.alreadyhappened.xyz/p/how-to-keep-the-infinite-at-bay",
-  "section_id": null,
-  "top_exclusions": [],
-  "pins": [],
-  "is_section_pinned": false,
-  "section_slug": null,
-  "section_name": null,
-  "reactions": {
-   "\u2764": 5
-  },
-  "restacks": 0,
-  "restacked_post_id": null,
-  "restacked_post_slug": null,
-  "restacked_pub_name": null,
-  "restacked_pub_logo_url": null,
-  "subtitle": "and why this part of history has been difficult to break out of",
-  "cover_image": "https://substackcdn.com/image/fetch/$s_!w_M5!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fef08bf23-fc42-4910-a767-7aea1e06cf1a_1641x1362.jpeg",
-  "cover_image_is_square": false,
-  "cover_image_is_explicit": false,
-  "podcast_url": null,
-  "videoUpload": null,
-  "podcastFields": {
-   "post_id": 217070069,
-   "podcast_episode_number": null,
-   "podcast_season_number": null,
-   "podcast_episode_type": null,
-   "should_syndicate_to_other_feed": null,
-   "syndicate_to_section_id": null,
-   "hide_from_feed": false,
-   "free_podcast_url": null,
-   "free_podcast_duration": null,
-   "preview_contains_ad": false,
-   "was_imported_self_serve_sync": false,
-   "draft_free_podcast_url": null,
-   "draft_free_podcast_duration": null
-  },
-  "podcast_preview_upload_id": null,
-  "podcastUpload": null,
-  "podcastPreviewUpload": null,
-  "voiceover_upload_id": null,
-  "voiceoverUpload": null,
-  "has_voiceover": false,
-  "description": "and why this part of history has been difficult to break out of",
-  "body_json": null,
-  "body_html": null,
-  "has_dynamic_content": false,
-  "truncated_body_text": "This is part 3 of the AGI and The Infinite series. This can be read standalone, but to fully understand what I mean by a couple of the words used, please see parts 1 and 2.",
-  "wordcount": 3092,
-  "post_preview_limit": null,
-  "language": "en",
-  "postTags": [
-   {
-    "id": "3a0b6553-49e7-4f07-9364-dec0a8489cfb",
-    "publication_id": 1470107,
-    "name": "Psychology",
-    "slug": "psychology",
-    "hidden": false
-   }
-  ],
-  "teaser_post_eligible": true,
-  "postCountryBlocks": [],
-  "disable_drop_cap": false,
-  "cover_image_crop": null,
-  "headlineTest": {
-   "post_id": 217070069,
-   "starts_at": "2026-09-23T13:09:27.458Z",
-   "ended_at": "2026-09-23T19:09:27.650Z",
-   "planned_duration_ms": 21600000,
-   "test_cohort_percent": 50,
-   "test_cohort_emailed": true,
-   "main_cohort_emailed": true,
-   "created_at": "2026-09-23T13:09:03.308Z",
-   "updated_at": "2026-09-23T19:09:32.722Z",
-   "creator_id": 91963798,
-   "ended_early": false,
-   "winner_overridden": false
-  },
-  "coverImagePalette": {
-   "Vibrant": {
-    "rgb": [
-     172,
-     108,
-     68
-    ],
-    "population": 1
-   },
-   "DarkVibrant": {
-    "rgb": [
-     84,
-     36,
-     52
-    ],
-    "population": 1
-   },
-   "LightVibrant": {
-    "rgb": [
-     204,
-     194,
-     139
-    ],
-    "population": 79
-   },
-   "Muted": {
-    "rgb": [
-     135,
-     97,
-     87
-    ],
-    "population": 400
-   },
-   "DarkMuted": {
-    "rgb": [
-     87,
-     56,
-     63
-    ],
-    "population": 489
-   },
-   "LightMuted": {
-    "rgb": [
-     159,
-     191,
-     201
-    ],
-    "population": 473
-   }
-  },
-  "publishedBylines": [
-   {
-    "id": 91963798,
-    "name": "Stefan Kelly",
-    "handle": "alreadyhappened",
-    "photo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
-    "bio": "Psychology and technology in the prophetic perfect tense.",
-    "profile_set_up_at": "2023-02-07T17:19:21.740Z",
-    "reader_installed_at": "2023-04-02T21:44:45.007Z",
-    "publicationUsers": [
-     {
-      "id": 1435537,
-      "user_id": 91963798,
-      "publication_id": 1470107,
-      "role": "admin",
-      "public": true,
-      "is_primary": true,
-      "publication": {
-       "id": 1470107,
-       "name": "Already Happened",
-       "subdomain": "alreadyhappened",
-       "custom_domain": "www.alreadyhappened.xyz",
-       "custom_domain_optional": false,
-       "hero_text": "Psychology and technology in the prophetic perfect tense",
-       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/81a03e13-c105-4d94-96a5-4c0c1d956f8b_400x400.png",
-       "author_id": 91963798,
-       "primary_user_id": 91963798,
-       "theme_var_background_pop": "#2EE240",
-       "created_at": "2023-03-05T23:42:33.227Z",
-       "email_from_name": "Already Happened",
-       "copyright": "Stefan Kelly",
-       "founding_plan_name": null,
-       "community_enabled": true,
-       "invite_only": false,
-       "payments_state": "enabled",
-       "language": null,
-       "explicit": false,
-       "homepage_type": "magaziney",
-       "is_personal_mode": false,
-       "logo_url_wide": null
-      }
-     },
-     {
-      "id": 8162029,
-      "user_id": 91963798,
-      "publication_id": 7978644,
-      "role": "admin",
-      "public": true,
-      "is_primary": false,
-      "publication": {
-       "id": 7978644,
-       "name": "Already Priced In",
-       "subdomain": "stefankelly",
-       "custom_domain": null,
-       "custom_domain_optional": false,
-       "hero_text": "already happened's second blog",
-       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
-       "author_id": 91963798,
-       "primary_user_id": null,
-       "theme_var_background_pop": "#FF6719",
-       "created_at": "2026-02-10T22:58:31.950Z",
-       "email_from_name": null,
-       "copyright": "Stefan Kelly",
-       "founding_plan_name": null,
-       "community_enabled": true,
-       "invite_only": false,
-       "payments_state": "disabled",
-       "language": null,
-       "explicit": false,
-       "homepage_type": "newspaper",
-       "is_personal_mode": false,
-       "logo_url_wide": null
-      }
-     }
-    ],
-    "twitter_screen_name": "StefanKelly",
-    "is_guest": false,
-    "bestseller_tier": null,
-    "status": {
-     "bestsellerTier": null,
-     "subscriberTier": null,
-     "leaderboard": null,
-     "vip": false,
-     "badge": null,
-     "subscriber": null
-    }
-   }
-  ],
-  "reaction": null,
-  "reaction_count": 5,
-  "comment_count": 1,
-  "child_comment_count": 1,
-  "audio_items": [
-   {
-    "post_id": 217070069,
-    "voice_id": "en-US-CoraMultilingualNeural",
-    "audio_url": "https://substack-video.s3.amazonaws.com/video_upload/post/217070069/tts/2e1ee0c6-cf20-4148-89eb-110708ae66bf/en-US-CoraMultilingualNeural.mp3",
-    "type": "tts",
-    "status": "completed"
-   }
-  ],
-  "is_geoblocked": false,
-  "is_editor_preview": false,
-  "hasCashtag": false
- },
- {
   "id": 216193923,
   "editor_v2": false,
   "publication_id": 1470107,
@@ -1122,9 +1322,9 @@
   "section_slug": null,
   "section_name": null,
   "reactions": {
-   "\u2764": 23
+   "\u2764": 24
   },
-  "restacks": 3,
+  "restacks": 5,
   "restacked_post_id": null,
   "restacked_post_slug": null,
   "restacked_pub_name": null,
@@ -1317,7 +1517,7 @@
    }
   ],
   "reaction": null,
-  "reaction_count": 23,
+  "reaction_count": 24,
   "comment_count": 5,
   "child_comment_count": 3,
   "audio_items": [
@@ -1598,7 +1798,7 @@
   "section_slug": null,
   "section_name": null,
   "reactions": {
-   "\u2764": 46
+   "\u2764": 47
   },
   "restacks": 8,
   "restacked_post_id": null,
@@ -1793,7 +1993,7 @@
    }
   ],
   "reaction": null,
-  "reaction_count": 46,
+  "reaction_count": 47,
   "comment_count": 6,
   "child_comment_count": 4,
   "audio_items": [
@@ -2048,236 +2248,6 @@
   "hasCashtag": false
  },
  {
-  "id": 213793994,
-  "editor_v2": false,
-  "publication_id": 1470107,
-  "title": "AGI and the Infinite, Part I",
-  "social_title": null,
-  "search_engine_title": null,
-  "search_engine_description": null,
-  "type": "newsletter",
-  "slug": "agi-and-the-infinite-part-i",
-  "post_date": "2026-09-02T01:39:25.106Z",
-  "audience": "everyone",
-  "podcast_duration": null,
-  "video_upload_id": null,
-  "podcast_upload_id": null,
-  "write_comment_permissions": "everyone",
-  "should_send_free_preview": false,
-  "free_unlock_required": false,
-  "default_comment_sort": null,
-  "canonical_url": "https://www.alreadyhappened.xyz/p/agi-and-the-infinite-part-i",
-  "section_id": null,
-  "top_exclusions": [],
-  "pins": [],
-  "is_section_pinned": false,
-  "section_slug": null,
-  "section_name": null,
-  "reactions": {
-   "\u2764": 13
-  },
-  "restacks": 1,
-  "restacked_post_id": null,
-  "restacked_post_slug": null,
-  "restacked_pub_name": null,
-  "restacked_pub_logo_url": null,
-  "subtitle": "somewhere between prologue and introduction",
-  "cover_image": "https://substackcdn.com/image/fetch/$s_!VeIa!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F774c2ca4-4f65-4244-ab89-b52a71965df7_2544x1904.jpeg",
-  "cover_image_is_square": false,
-  "cover_image_is_explicit": false,
-  "podcast_url": null,
-  "videoUpload": null,
-  "podcastFields": {
-   "post_id": 213793994,
-   "podcast_episode_number": null,
-   "podcast_season_number": null,
-   "podcast_episode_type": null,
-   "should_syndicate_to_other_feed": null,
-   "syndicate_to_section_id": null,
-   "hide_from_feed": false,
-   "free_podcast_url": null,
-   "free_podcast_duration": null,
-   "preview_contains_ad": false,
-   "was_imported_self_serve_sync": false,
-   "draft_free_podcast_url": null,
-   "draft_free_podcast_duration": null
-  },
-  "podcast_preview_upload_id": null,
-  "podcastUpload": null,
-  "podcastPreviewUpload": null,
-  "voiceover_upload_id": null,
-  "voiceoverUpload": null,
-  "has_voiceover": false,
-  "description": "somewhere between prologue and introduction",
-  "body_json": null,
-  "body_html": null,
-  "has_dynamic_content": false,
-  "truncated_body_text": "hello, been doing a lot of reading this year on notions of the transcendent, platonic space, ontology, identity, consciousness, and artificial intelligence. i got a lot of it out of my system with this essay.",
-  "wordcount": 2983,
-  "post_preview_limit": null,
-  "language": "en",
-  "postTags": [],
-  "teaser_post_eligible": true,
-  "postCountryBlocks": [],
-  "disable_drop_cap": false,
-  "cover_image_crop": null,
-  "headlineTest": null,
-  "coverImagePalette": {
-   "Vibrant": {
-    "rgb": [
-     220,
-     140,
-     36
-    ],
-    "population": 20
-   },
-   "DarkVibrant": {
-    "rgb": [
-     117,
-     71,
-     44
-    ],
-    "population": 24
-   },
-   "LightVibrant": {
-    "rgb": [
-     218,
-     180,
-     131
-    ],
-    "population": 458
-   },
-   "Muted": {
-    "rgb": [
-     156,
-     106,
-     76
-    ],
-    "population": 481
-   },
-   "DarkMuted": {
-    "rgb": [
-     90,
-     64,
-     51
-    ],
-    "population": 114
-   },
-   "LightMuted": {
-    "rgb": [
-     196,
-     174,
-     148
-    ],
-    "population": 3
-   }
-  },
-  "publishedBylines": [
-   {
-    "id": 91963798,
-    "name": "Stefan Kelly",
-    "handle": "alreadyhappened",
-    "photo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
-    "bio": "Psychology and technology in the prophetic perfect tense.",
-    "profile_set_up_at": "2023-02-07T17:19:21.740Z",
-    "reader_installed_at": "2023-04-02T21:44:45.007Z",
-    "publicationUsers": [
-     {
-      "id": 1435537,
-      "user_id": 91963798,
-      "publication_id": 1470107,
-      "role": "admin",
-      "public": true,
-      "is_primary": true,
-      "publication": {
-       "id": 1470107,
-       "name": "Already Happened",
-       "subdomain": "alreadyhappened",
-       "custom_domain": "www.alreadyhappened.xyz",
-       "custom_domain_optional": false,
-       "hero_text": "Psychology and technology in the prophetic perfect tense",
-       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/81a03e13-c105-4d94-96a5-4c0c1d956f8b_400x400.png",
-       "author_id": 91963798,
-       "primary_user_id": 91963798,
-       "theme_var_background_pop": "#2EE240",
-       "created_at": "2023-03-05T23:42:33.227Z",
-       "email_from_name": "Already Happened",
-       "copyright": "Stefan Kelly",
-       "founding_plan_name": null,
-       "community_enabled": true,
-       "invite_only": false,
-       "payments_state": "enabled",
-       "language": null,
-       "explicit": false,
-       "homepage_type": "magaziney",
-       "is_personal_mode": false,
-       "logo_url_wide": null
-      }
-     },
-     {
-      "id": 8162029,
-      "user_id": 91963798,
-      "publication_id": 7978644,
-      "role": "admin",
-      "public": true,
-      "is_primary": false,
-      "publication": {
-       "id": 7978644,
-       "name": "Already Priced In",
-       "subdomain": "stefankelly",
-       "custom_domain": null,
-       "custom_domain_optional": false,
-       "hero_text": "already happened's second blog",
-       "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
-       "author_id": 91963798,
-       "primary_user_id": null,
-       "theme_var_background_pop": "#FF6719",
-       "created_at": "2026-02-10T22:58:31.950Z",
-       "email_from_name": null,
-       "copyright": "Stefan Kelly",
-       "founding_plan_name": null,
-       "community_enabled": true,
-       "invite_only": false,
-       "payments_state": "disabled",
-       "language": null,
-       "explicit": false,
-       "homepage_type": "newspaper",
-       "is_personal_mode": false,
-       "logo_url_wide": null
-      }
-     }
-    ],
-    "twitter_screen_name": "StefanKelly",
-    "is_guest": false,
-    "bestseller_tier": null,
-    "status": {
-     "bestsellerTier": null,
-     "subscriberTier": null,
-     "leaderboard": null,
-     "vip": false,
-     "badge": null,
-     "subscriber": null
-    }
-   }
-  ],
-  "reaction": null,
-  "reaction_count": 13,
-  "comment_count": 1,
-  "child_comment_count": 1,
-  "audio_items": [
-   {
-    "post_id": 213793994,
-    "voice_id": "en-US-CoraMultilingualNeural",
-    "audio_url": "https://substack-video.s3.amazonaws.com/video_upload/post/213793994/tts/b0821766-784d-4902-928b-603f4ab43b3b/en-US-CoraMultilingualNeural.mp3",
-    "type": "tts",
-    "status": "completed"
-   }
-  ],
-  "is_geoblocked": false,
-  "is_editor_preview": false,
-  "hasCashtag": false
- },
- {
   "id": 212876984,
   "editor_v2": false,
   "publication_id": 1470107,
@@ -2306,9 +2276,9 @@
   "section_slug": null,
   "section_name": null,
   "reactions": {
-   "\u2764": 81
+   "\u2764": 86
   },
-  "restacks": 23,
+  "restacks": 26,
   "restacked_post_id": null,
   "restacked_post_slug": null,
   "restacked_pub_name": null,
@@ -2501,9 +2471,9 @@
    }
   ],
   "reaction": null,
-  "reaction_count": 81,
-  "comment_count": 14,
-  "child_comment_count": 12,
+  "reaction_count": 86,
+  "comment_count": 13,
+  "child_comment_count": 11,
   "audio_items": [
    {
     "post_id": 212876984,
@@ -3012,7 +2982,7 @@
   "section_slug": null,
   "section_name": null,
   "reactions": {
-   "\u2764": 10
+   "\u2764": 11
   },
   "restacks": 0,
   "restacked_post_id": null,
@@ -3207,7 +3177,7 @@
    }
   ],
   "reaction": null,
-  "reaction_count": 10,
+  "reaction_count": 11,
   "comment_count": 2,
   "child_comment_count": 1,
   "audio_items": [
@@ -3448,8 +3418,8 @@
   ],
   "reaction": null,
   "reaction_count": 59,
-  "comment_count": 13,
-  "child_comment_count": 12,
+  "comment_count": 12,
+  "child_comment_count": 11,
   "audio_items": [
    {
     "post_id": 174804336,
@@ -5862,7 +5832,7 @@
   "section_slug": null,
   "section_name": null,
   "reactions": {
-   "\u2764": 20
+   "\u2764": 21
   },
   "restacks": 4,
   "restacked_post_id": null,
@@ -6049,7 +6019,7 @@
    }
   ],
   "reaction": null,
-  "reaction_count": 20,
+  "reaction_count": 21,
   "comment_count": 2,
   "child_comment_count": 2,
   "audio_items": [
@@ -6583,7 +6553,7 @@
   "reactions": {
    "\u2764": 40
   },
-  "restacks": 11,
+  "restacks": 12,
   "restacked_post_id": null,
   "restacked_post_slug": null,
   "restacked_pub_name": null,
@@ -8472,14 +8442,12 @@
   "canonical_url": "https://www.alreadyhappened.xyz/p/theres-a-reasonable-chance-that-youre",
   "section_id": null,
   "top_exclusions": [],
-  "pins": [
-   1470107
-  ],
+  "pins": [],
   "is_section_pinned": false,
   "section_slug": null,
   "section_name": null,
   "reactions": {
-   "\u2764": 252
+   "\u2764": 253
   },
   "restacks": 50,
   "restacked_post_id": null,
@@ -8674,7 +8642,7 @@
    }
   ],
   "reaction": null,
-  "reaction_count": 252,
+  "reaction_count": 253,
   "comment_count": 14,
   "child_comment_count": 12,
   "audio_items": [
@@ -9188,16 +9156,14 @@
   "canonical_url": "https://www.alreadyhappened.xyz/p/agi-isnt-for-happy-people",
   "section_id": null,
   "top_exclusions": [],
-  "pins": [
-   1470107
-  ],
+  "pins": [],
   "is_section_pinned": false,
   "section_slug": null,
   "section_name": null,
   "reactions": {
-   "\u2764": 242
+   "\u2764": 245
   },
-  "restacks": 56,
+  "restacks": 57,
   "restacked_post_id": null,
   "restacked_post_slug": null,
   "restacked_pub_name": null,
@@ -9390,7 +9356,7 @@
    }
   ],
   "reaction": null,
-  "reaction_count": 242,
+  "reaction_count": 245,
   "comment_count": 15,
   "child_comment_count": 12,
   "audio_items": [
@@ -10385,7 +10351,7 @@
   "section_slug": null,
   "section_name": null,
   "reactions": {
-   "\u2764": 78
+   "\u2764": 79
   },
   "restacks": 28,
   "restacked_post_id": null,
@@ -10580,7 +10546,7 @@
    }
   ],
   "reaction": null,
-  "reaction_count": 78,
+  "reaction_count": 79,
   "comment_count": 8,
   "child_comment_count": 6,
   "audio_items": [
@@ -12287,7 +12253,7 @@
   "section_slug": null,
   "section_name": null,
   "reactions": {
-   "\u2764": 35
+   "\u2764": 36
   },
   "restacks": 14,
   "restacked_post_id": null,
@@ -12489,7 +12455,7 @@
    }
   ],
   "reaction": null,
-  "reaction_count": 35,
+  "reaction_count": 36,
   "comment_count": 4,
   "child_comment_count": 2,
   "audio_items": [

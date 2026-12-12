@@ -1,3 +1,4 @@
 .DS_Store
 # private working notes, kept out of the public repo
 blog/_build/notes/
+blog/_build/sort.html

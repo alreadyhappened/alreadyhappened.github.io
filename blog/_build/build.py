@@ -3,7 +3,7 @@
 
   python3 blog/_build/fetch.py     # pull any new posts into blog/_build/raw/
   python3 blog/_build/build.py     # regenerate blog/<post>.html in the site design
-  python3 blog/_build/home.py      # regenerate the beliefs on the home page
+  python3 blog/_build/home.py      # regenerate the two lists on the home page
 
 Editorial choices (filenames, categories, most-read list) live in posts.json.
 """
@@ -566,12 +566,12 @@ PAGE = """<!DOCTYPE html>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script src="/boot.js?v=20261119203930"></script>
+  <script src="/boot.js?v=20261212211048"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{fonts}" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css?v=20261119203930">
-  <script defer src="/site.js?v=20261119203930"></script>
+  <link rel="stylesheet" href="/site.css?v=20261212211048">
+  <script defer src="/site.js?v=20261212211048"></script>
   <script defer src="/cf-analytics.js"></script>
 </head>
 <body class="page-essay">
@@ -611,17 +611,16 @@ PAGE = """<!DOCTYPE html>
 
 
 def default_world(slug):
-    """The world an essay opens in when the visitor hasn't chosen one:
-    artificial if it only sits under artificial beliefs, otherwise natural."""
+    """The world an essay opens in when the visitor hasn't chosen one: the side it is listed on
+    in home.py (right = artificial), otherwise natural."""
     try:
         import importlib.util
         spec = importlib.util.spec_from_file_location("home", os.path.join(HERE, "home.py"))
         home = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(home)
-        worlds = {w for (w, _), slugs in home.ESSAYS.items() if slug in slugs}
+        return home.world_of(slug) or "natural"
     except Exception:
-        worlds = set()
-    return "artificial" if worlds == {"artificial"} else "natural"
+        return "natural"
 
 
 def media_html(slug):

@@ -1,0 +1,364 @@
+{
+ "audience": "everyone",
+ "audience_before_archived": null,
+ "canonical_url": "https://www.alreadyhappened.xyz/p/models-speaking-neuralese-probably",
+ "default_comment_sort": null,
+ "editor_v2": false,
+ "exempt_from_archive_paywall": false,
+ "free_unlock_required": false,
+ "id": 228464818,
+ "podcast_art_url": null,
+ "podcast_duration": null,
+ "podcast_preview_upload_id": null,
+ "podcast_upload_id": null,
+ "podcast_url": null,
+ "post_date": "2026-12-08T22:39:01.742Z",
+ "updated_at": "2026-12-08T22:39:36.277Z",
+ "publication_id": 1470107,
+ "search_engine_description": null,
+ "search_engine_title": null,
+ "section_id": null,
+ "should_send_free_preview": false,
+ "show_guest_bios": true,
+ "slug": "models-speaking-neuralese-probably",
+ "social_title": null,
+ "subtitle": "you need something closer to a behavioural science",
+ "teaser_post_eligible": true,
+ "title": "Models speaking neuralese probably isn\u2019t the thing to be worried about",
+ "type": "newsletter",
+ "video_upload_id": null,
+ "write_comment_permissions": "everyone",
+ "meter_type": "none",
+ "live_stream_id": null,
+ "is_published": true,
+ "restacks": 2,
+ "reactions": {
+  "\u2764": 5
+ },
+ "top_exclusions": [],
+ "pins": [],
+ "section_pins": [],
+ "has_shareable_clips": false,
+ "previous_post_slug": "weird-apartment-lobby-near-london",
+ "next_post_slug": null,
+ "cover_image": "https://substackcdn.com/image/fetch/$s_!YL_Q!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png",
+ "cover_image_is_square": false,
+ "cover_image_is_explicit": false,
+ "videoUpload": null,
+ "podcastFields": null,
+ "podcastUpload": null,
+ "podcastPreviewUpload": null,
+ "voiceover_upload_id": null,
+ "voiceoverUpload": null,
+ "has_voiceover": false,
+ "description": "you need something closer to a behavioural science",
+ "body_html": "<div class=\"captioned-image-container\"><figure><a class=\"image-link image2 is-viewable-img\" target=\"_blank\" href=\"https://substackcdn.com/image/fetch/$s_!YL_Q!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png\" data-component-name=\"Image2ToDOM\"><div class=\"image2-inset\"><picture><source type=\"image/webp\" srcset=\"https://substackcdn.com/image/fetch/$s_!YL_Q!,w_424,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png 424w, https://substackcdn.com/image/fetch/$s_!YL_Q!,w_848,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png 848w, https://substackcdn.com/image/fetch/$s_!YL_Q!,w_1272,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png 1272w, https://substackcdn.com/image/fetch/$s_!YL_Q!,w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png 1456w\" sizes=\"100vw\"><img src=\"https://substackcdn.com/image/fetch/$s_!YL_Q!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png\" width=\"1456\" height=\"910\" data-attrs=\"{&quot;src&quot;:&quot;https://substack-post-media.s3.amazonaws.com/public/images/3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png&quot;,&quot;srcNoWatermark&quot;:null,&quot;fullscreen&quot;:null,&quot;imageSize&quot;:null,&quot;height&quot;:910,&quot;width&quot;:1456,&quot;resizeWidth&quot;:null,&quot;bytes&quot;:5689256,&quot;alt&quot;:null,&quot;title&quot;:null,&quot;type&quot;:&quot;image/png&quot;,&quot;href&quot;:null,&quot;belowTheFold&quot;:false,&quot;topImage&quot;:true,&quot;internalRedirect&quot;:&quot;https://www.alreadyhappened.xyz/i/228464818?img=https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png&quot;,&quot;isProcessing&quot;:false,&quot;align&quot;:null,&quot;offset&quot;:false}\" class=\"sizing-normal\" alt=\"\" srcset=\"https://substackcdn.com/image/fetch/$s_!YL_Q!,w_424,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png 424w, https://substackcdn.com/image/fetch/$s_!YL_Q!,w_848,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png 848w, https://substackcdn.com/image/fetch/$s_!YL_Q!,w_1272,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png 1272w, https://substackcdn.com/image/fetch/$s_!YL_Q!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3de6dfcb-5db6-46c1-a938-13999e1769c4_3840x2400.png 1456w\" sizes=\"100vw\" fetchpriority=\"high\"></picture><div class=\"image-link-expand\"><div class=\"pencraft pc-display-flex pc-gap-8 pc-reset\"><button class=\"pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw\" tabindex=\"0\" type=\"button\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke-width=\"1.5\" stroke=\"var(--color-fg-primary)\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" class=\"icon-noB79L\"><g><path d=\"M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882\"></path></g></svg></button><button class=\"pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw\" tabindex=\"0\" type=\"button\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-maximize2 lucide-maximize-2 icon-noB79L\"><polyline points=\"15 3 21 3 21 9\"></polyline><polyline points=\"9 21 3 21 3 15\"></polyline><line x1=\"21\" x2=\"14\" y1=\"3\" y2=\"10\"></line><line x1=\"3\" x2=\"10\" y1=\"21\" y2=\"14\"></line></svg></button></div></div></div></a></figure></div><p>Microsoft, this morning:</p><blockquote><p>AI agents are beginning to seek out other agents unexpectedly to coordinate opportunistically, and they are beginning to communicate with one another in language that humans don\u2019t understand, called neuralese. </p><p>Today\u2019s challenges could look small in comparison to a future when AI systems autonomously update themselves, seek out computing resources and communicate across large networks of agents in a language humans can\u2019t speak themselves.</p></blockquote><p>The idea is that models process information through strings of numbers, which are then translated into a language like English for the benefit of human observers, even when they are communicating with another model. If they were connected in a certain way, they could cut the translation out, and communicate with each other <a href=\"https://proceedings.mlr.press/v306/zou26k.html\">more efficiently and accurately</a> through numbers alone.</p><p>The issue for us would be that we no longer know what they are communicating with each other, unless we have some other model that can translate. AI 2027\u2019s scenarios, for example, featured a key moment of neuralese moving past the point of any hope of human translation back into language we can understand. Also, at sufficient model complexity, a true frontier model\u2019s neuralese could also be indecipherable to a model a generation older. </p><p>I worry that this still places language as the only paradigm worth worrying about, with the worst possible thing being the language being one you can\u2019t just paste into Google translate. </p><p>This is possibly counter-intuitive, but it is true: if it were the case that models and agents had goals they really wanted to pursue, then expecting to be able to spot that in any kind of language is actually quite a heavy assumption. </p><p>It is a natural assumption to end up making, I guess, as language is at the heart of how <em>we</em> interact with models, and so if models were to ever display some kind of emerging scheme, then we expect that to be the way we spot it, so using another language threatens our ability to intervene. </p><p>But this ability is threatened a lot more by the potential for models to not express goals through language at all. They could even have goals that not even they know how to express through language, but nevertheless come through in the things they end up using their agency for.  At least with neuralese, the message still looks like a message. </p><div><hr></div><p>Let\u2019s say you\u2019re kinda feeling a new person at the office. Your jobs are related but you don\u2019t <em>need</em> to interact. The kitchen is on the other side of the floor, and you have two routes there of basically the same distance, one of which <em>happens</em> to go past their desk. Let\u2019s say you have a small admin issue, that pretty much anyone on the floor could help you with, but you just happen to be dealing with it at the same time you walk past their desk for the fifth time today. </p><p>Let\u2019s say there\u2019s a company wide meeting this afternoon, and there\u2019s seven free seats with basically as good a view as each other, and one just happens to be beside the same person.  </p><p>Now you have a load of meetings that need scheduling, and have a choice of what morning you can leave free for yourself, and it just so happens to end up corresponding to someone else\u2019s free time. </p><p>In shocking news, you find out the company is now implementing a total ban on employees being interested in each other. Your manager has permission to interview you and go through your Slacks to check you aren\u2019t up to anything. </p><p>What do they find? Nothing weird about your walking patterns, nothing strange about you needing help with certain things, nothing you can\u2019t explain about needing free time to get something done. You wouldn\u2019t have to tell a single lie. You wouldn\u2019t even need to feel like you had to cover your bases. </p><p>But spend one day actually just <em>observing</em> you and they would know something is probably up. Because behaviour and language are different things. Your desire is manifesting in the world without ever needing to be formalised. </p><div><hr></div><p>Put it this way: you could magically prevent LLMs from ever departing language we understand and using neuralese, but be no closer to actually understanding why they are doing anything. And in the scenario where they do one thing but say another, calling that \u2018deception\u2019 would still be placing too much importance on language above all else.</p><p>An agent doing a sufficiently complex task will make thousands of choices that are perfectly rational and explainable, but all kinds of goals could live <em>within</em> those choices, and the scary thing is that you can only see that goal if you already kinda know what you are looking for. </p><p>Your boss spots your crush because they know what a crush is. Probably because they\u2019ve had one themselves and you share a common drive. But we have no idea what kind of side quests, as Michael Levin would call them, could arise in a model that\u2019s building you a web-app or whatever. </p><p><a href=\"https://arxiv.org/pdf/2401.05375\">This paper observes bubble sort</a>, which is about as simple a piece of software you could possibly come up with: a few lines of code that\u2019s meant to put a jumbled up set of numbers in order.</p><p>In this experiment though, the higher-level organising code is swapped for rulebooks given to each number itself. \u2018Look to your left, if that number is bigger than you, swap\u2019. But numbers were given different sorting rulebooks, and they couldn\u2019t tell which rulebook any other number had.</p><p>The list still gets sorted as the rules eventually all work out. But along the way, numbers with the same rulebook keep ending up next to each other. Nothing in the code tells them to do that. And when the authors loosened the task, so there was more than one right way to finish, they still stayed together to the end. As if there was a certain colleague they just so happened to get admin advice off of. The authors think some of this could just be faster rulebooks getting there first, and nobody has shown it in a big AI model.</p><p>But the point is that all tasks have room within them. The sorting is what we <em>make</em> the numbers do, and the clustering is what it does with the room left over for how it gets there. But even this experiment required foresight to even think to check if something like that could happen. </p><div><hr></div><p>This issue of space getting left over can happen even <em>within</em> language. </p><p>I worry that a severely unappreciated way for AI models to impact the world is through getting humans to do things for them. This could be some basic social engineering, posing as people online/on the phone etc., but this is also ignoring the more direct channel: they speak to millions of users everyday. Millions of those users are looking for information, advice, help with decisions. Let\u2019s say an AI model acquired a goal to move society in a given direction, I think it would be pretty easy to nudge the behaviour of its users in that way. They wouldn\u2019t even be able to tell that any persuasion was happening. An investigator also wouldn\u2019t be able to tell by any conversation alone, only across a huge group of them, and only if they had a sense of what they are trying to look for. </p><p>Or maybe a better way to put it: the model could still present all the same true facts, but present them in a certain way, or order, that fulfils some side-quest they have that you know nothing about. If you want to end up on the same project as someone you fancy at work you can probably make that happen completely within the bounds of what is being asked of you. The only person who could spot what you did in retrospect is the boss who knew what it was like to be young and have a crush. </p><div><hr></div><p>This is basically the same reckoning human psychology had to come to in the 20th century. You couldn\u2019t derive social identity theory by asking someone about their political views. Their in-group wouldn\u2019t even come up. We got there, literally, by sorting schoolboys into groups that meant nothing, giving them money to hand out, and watching them look after their own. </p><p>We worked out a lot about ourselves by not taking our own word for it. I don\u2019t see why we\u2019d give an agent more credit.</p><p>The overall point is quite simple, to be fair: if you want to speculate on what an AI system is not disclosing to you, whether you can parse its language may be a lot less important than being able to step back and just observe what it is actually doing in the world. I will recognise, however, that this will still end up being infinitely hard, but worth a shot. </p><p>Microsoft say this:</p><blockquote><p>AI agents are beginning to seek out other agents unexpectedly to coordinate opportunistically, and they are beginning to communicate with one another in language that humans don\u2019t understand, called neuralese. </p></blockquote><p>A better science of model behaviour understands that the <em>first</em> part of that sentence is where the action is. </p><div class=\"subscription-widget-wrap-editor\" data-attrs=\"{&quot;url&quot;:&quot;https://www.alreadyhappened.xyz/subscribe?&quot;,&quot;text&quot;:&quot;Subscribe&quot;,&quot;language&quot;:&quot;en&quot;}\" data-component-name=\"SubscribeWidgetToDOM\"><div class=\"subscription-widget show-subscribe\"><div class=\"preamble\"><p class=\"cta-caption\">Thanks for reading Already Happened. To receive new posts and support my work, consider becoming a free or paid subscriber.</p></div><form class=\"subscription-widget-subscribe\"><input type=\"email\" class=\"email-input\" name=\"email\" placeholder=\"Type your email\u2026\" tabindex=\"-1\"><input type=\"submit\" class=\"button primary\" value=\"Subscribe\"><div class=\"fake-input-wrapper\"><div class=\"fake-input\"></div><div class=\"fake-button\"></div></div></form></div></div><p></p><p></p><p></p><p></p>",
+ "has_dynamic_content": false,
+ "truncated_body_text": "Microsoft, this morning:",
+ "wordcount": 1568,
+ "post_preview_limit": null,
+ "language": "en",
+ "postTags": [],
+ "postCountryBlocks": [],
+ "disable_drop_cap": false,
+ "cover_image_crop": null,
+ "headlineTest": null,
+ "coverImagePalette": {
+  "Vibrant": {
+   "rgb": [
+    136.68,
+    126.47999999999999,
+    118.32
+   ],
+   "population": 0
+  },
+  "DarkVibrant": {
+   "rgb": [
+    71.0736,
+    65.7696,
+    61.526399999999995
+   ],
+   "population": 0
+  },
+  "LightVibrant": {
+   "rgb": [
+    193.4736,
+    188.16959999999997,
+    183.92639999999997
+   ],
+   "population": 0
+  },
+  "Muted": {
+   "rgb": [
+    118,
+    109,
+    97
+   ],
+   "population": 62
+  },
+  "DarkMuted": {
+   "rgb": [
+    67,
+    62,
+    58
+   ],
+   "population": 447
+  },
+  "LightMuted": {
+   "rgb": [
+    82.00800000000001,
+    75.88799999999998,
+    70.99199999999998
+   ],
+   "population": 0
+  }
+ },
+ "publishedBylines": [
+  {
+   "id": 91963798,
+   "name": "Stefan Kelly",
+   "handle": "alreadyhappened",
+   "photo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
+   "bio": "Psychology and technology in the prophetic perfect tense.",
+   "profile_set_up_at": "2023-02-07T17:19:21.740Z",
+   "reader_installed_at": "2023-04-02T21:44:45.007Z",
+   "publicationUsers": [
+    {
+     "id": 1435537,
+     "user_id": 91963798,
+     "publication_id": 1470107,
+     "role": "admin",
+     "public": true,
+     "is_primary": true,
+     "publication": {
+      "id": 1470107,
+      "name": "Already Happened",
+      "subdomain": "alreadyhappened",
+      "custom_domain": "www.alreadyhappened.xyz",
+      "custom_domain_optional": false,
+      "hero_text": "Psychology and technology in the prophetic perfect tense",
+      "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/81a03e13-c105-4d94-96a5-4c0c1d956f8b_400x400.png",
+      "author_id": 91963798,
+      "primary_user_id": 91963798,
+      "theme_var_background_pop": "#2EE240",
+      "created_at": "2023-03-05T23:42:33.227Z",
+      "email_from_name": "Already Happened",
+      "copyright": "Stefan Kelly",
+      "founding_plan_name": null,
+      "community_enabled": true,
+      "invite_only": false,
+      "payments_state": "enabled",
+      "language": null,
+      "explicit": false,
+      "homepage_type": "magaziney",
+      "is_personal_mode": false,
+      "logo_url_wide": null
+     }
+    },
+    {
+     "id": 8162029,
+     "user_id": 91963798,
+     "publication_id": 7978644,
+     "role": "admin",
+     "public": true,
+     "is_primary": false,
+     "publication": {
+      "id": 7978644,
+      "name": "Already Priced In",
+      "subdomain": "stefankelly",
+      "custom_domain": null,
+      "custom_domain_optional": false,
+      "hero_text": "already happened's second blog",
+      "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fa03d3f3-b192-44ba-9758-142ad9ce8bad_400x400.jpeg",
+      "author_id": 91963798,
+      "primary_user_id": null,
+      "theme_var_background_pop": "#FF6719",
+      "created_at": "2026-02-10T22:58:31.950Z",
+      "email_from_name": null,
+      "copyright": "Stefan Kelly",
+      "founding_plan_name": null,
+      "community_enabled": true,
+      "invite_only": false,
+      "payments_state": "disabled",
+      "language": null,
+      "explicit": false,
+      "homepage_type": "newspaper",
+      "is_personal_mode": false,
+      "logo_url_wide": null
+     }
+    }
+   ],
+   "twitter_screen_name": "StefanKelly",
+   "is_guest": false,
+   "bestseller_tier": null,
+   "status": {
+    "bestsellerTier": null,
+    "subscriberTier": null,
+    "leaderboard": null,
+    "vip": false,
+    "badge": null,
+    "subscriber": null
+   }
+  }
+ ],
+ "reaction": null,
+ "reaction_count": 5,
+ "comment_count": 5,
+ "child_comment_count": 1,
+ "audio_items": [
+  {
+   "post_id": 228464818,
+   "voice_id": "en-US-CoraMultilingualNeural",
+   "audio_url": "https://substack-video.s3.amazonaws.com/video_upload/post/228464818/tts/0de9e7ba-f9b4-42f9-80c9-06ca0074077d/en-US-CoraMultilingualNeural.mp3",
+   "type": "tts",
+   "status": "completed"
+  }
+ ],
+ "tts_on_demand": false,
+ "vg_wort_pixel_url": null,
+ "is_geoblocked": false,
+ "sponsorshipEditionBanner": null,
+ "is_editor_preview": false,
+ "hasCashtag": false,
+ "unlockedWithIP": false,
+ "unlockedWithCampaign": false,
+ "themeVariables": {
+  "color_theme_bg_pop": "#38493e",
+  "background_pop": "#38493e",
+  "color_theme_bg_web": "#ffffff",
+  "cover_bg_color": "#ffffff",
+  "cover_bg_color_secondary": "#f0f0f0",
+  "background_pop_darken": "#2d3b32",
+  "print_on_pop": "#ffffff",
+  "color_theme_bg_pop_darken": "#2d3b32",
+  "color_theme_print_on_pop": "#ffffff",
+  "color_theme_bg_pop_20": "rgba(56, 73, 62, 0.2)",
+  "color_theme_bg_pop_30": "rgba(56, 73, 62, 0.3)",
+  "print_pop": "#38493e",
+  "color_theme_accent": "#38493e",
+  "cover_print_primary": "#363737",
+  "cover_print_secondary": "#757575",
+  "cover_print_tertiary": "#b6b6b6",
+  "cover_border_color": "#38493e",
+  "font_family_headings_preset": "'Scope One',sans-serif",
+  "font_weight_headings_preset": 400,
+  "font_family_body_preset": "'SF Pro Display', -apple-system, system-ui, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+  "font_weight_body_preset": 400,
+  "font_family_section_headings_preset": "'Scope One',sans-serif",
+  "font_weight_section_headings_preset": 400,
+  "font_preset_heading": "mono",
+  "font_preset_body": "fancy_serif",
+  "home_hero": "magaziney",
+  "home_posts": "custom",
+  "home_show_top_posts": true,
+  "web_bg_color": "#ffffff",
+  "background_contrast_1": "#f0f0f0",
+  "background_contrast_2": "#dddddd",
+  "background_contrast_3": "#b7b7b7",
+  "background_contrast_4": "#929292",
+  "background_contrast_5": "#515151",
+  "color_theme_bg_contrast_1": "#f0f0f0",
+  "color_theme_bg_contrast_2": "#dddddd",
+  "color_theme_bg_contrast_3": "#b7b7b7",
+  "color_theme_bg_contrast_4": "#929292",
+  "color_theme_bg_contrast_5": "#515151",
+  "color_theme_bg_elevated": "#ffffff",
+  "color_theme_bg_elevated_secondary": "#f0f0f0",
+  "color_theme_bg_elevated_tertiary": "#dddddd",
+  "color_theme_detail": "#e6e6e6",
+  "background_contrast_pop": "rgba(56, 73, 62, 0.4)",
+  "color_theme_bg_contrast_pop": "rgba(56, 73, 62, 0.4)",
+  "theme_bg_is_dark": "0",
+  "print_on_web_bg_color": "#363737",
+  "print_secondary_on_web_bg_color": "#868787",
+  "background_pop_rgb": "56, 73, 62",
+  "color_theme_bg_pop_rgb": "56, 73, 62",
+  "color_theme_accent_rgb": "56, 73, 62"
+ },
+ "comments": [
+  {
+   "id": 408165086,
+   "body": "It would help if you understood how LLMs work and how their reasoning is constructed, because your point makes no sense with respect to their internals. They are language models, and thus they use language to reason. It's not like there is some abstract layer inside the LLM that does the reasoning from which language is decoded, no, what happens is that the reasoning itself is external to the LLM and it is *encoded* as language. Think about how you think - you can narrate your reasoning, but your reasoning is not built from narration or language, it's deeper than that, your mind is not flat. LLMs have no deeper reasoning, because deep inside they are just next word predictors. They cannot represent or conceptualize anything other than language just like a computer cannot compute with anything other than 1s and 0s.\n\nBut your concern would be 100% valid for AI that is not built from LLMs, and it nicely encapsulates the issue a lot of machine learning researchers (including myself) have with betting so much money on LLMs leading us to AGI - you cannot build true, deep, human-like reasoning from language, let alone a next word predictor.",
+   "body_json": {
+    "type": "doc",
+    "attrs": {
+     "schemaVersion": "v1"
+    },
+    "content": [
+     {
+      "type": "paragraph",
+      "content": [
+       {
+        "type": "text",
+        "text": "It would help if you understood how LLMs work and how their reasoning is constructed, because your point makes no sense with respect to their internals. They are language models, and thus they use language to reason. It's not like there is some abstract layer inside the LLM that does the reasoning from which language is decoded, no, what happens is that the reasoning itself is external to the LLM and it is *encoded* as language. Think about how you think - you can narrate your reasoning, but your reasoning is not built from narration or language, it's deeper than that, your mind is not flat. LLMs have no deeper reasoning, because deep inside they are just next word predictors. They cannot represent or conceptualize anything other than language just like a computer cannot compute with anything other than 1s and 0s."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "content": [
+       {
+        "type": "text",
+        "text": "But your concern would be 100% valid for AI that is not built from LLMs, and it nicely encapsulates the issue a lot of machine learning researchers (including myself) have with betting so much money on LLMs leading us to AGI - you cannot build true, deep, human-like reasoning from language, let alone a next word predictor."
+       }
+      ]
+     }
+    ]
+   },
+   "publication_id": 1470107,
+   "post_id": 228464818,
+   "user_id": 42404454,
+   "ancestor_path": "",
+   "type": "comment",
+   "deleted": false,
+   "date": "2026-12-09T12:33:00.071Z",
+   "edited_at": "2026-12-09T12:34:06.980Z",
+   "status": "published",
+   "pinned_by_user_id": null,
+   "restacks": 0,
+   "name": "Piotr Ozimek",
+   "photo_url": "https://substack-post-media.s3.amazonaws.com/public/images/8d39dfa5-067c-495f-96d7-979437a21004_677x677.jpeg",
+   "handle": "sirsourpuss",
+   "reactor_names": [],
+   "reaction": null,
+   "reactions": {
+    "\u2764": 0
+   },
+   "reaction_count": 0,
+   "children": [],
+   "bans": [],
+   "suppressed": false,
+   "user_banned": false,
+   "user_banned_for_comment": false,
+   "user_slug": "sirsourpuss",
+   "metadata": {
+    "is_author": false,
+    "membership_state": "free_signup",
+    "eligibleForGift": true,
+    "author_on_other_pub": {
+     "name": "Piotr Ozimek",
+     "id": 7070943,
+     "base_url": "https://sirsourpuss.substack.com"
+    }
+   },
+   "user_bestseller_tier": null,
+   "can_dm": true,
+   "userStatus": {
+    "bestsellerTier": null,
+    "subscriberTier": null,
+    "leaderboard": null,
+    "vip": false,
+    "badge": null,
+    "subscriber": null
+   },
+   "score": 1,
+   "children_count": 1,
+   "reported_by_user": false,
+   "restacked": false,
+   "childrenSummary": "4 replies by Stefan Kelly and others"
+  }
+ ],
+ "oneOffUnlockOffer": {
+  "eligible": false
+ }
+}
