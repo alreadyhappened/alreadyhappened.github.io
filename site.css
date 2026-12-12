@@ -757,3 +757,5 @@ html.reader-open body { overflow: hidden; }
 .reader-x:hover { color: var(--gold); }
 .reader-body { max-width: 44rem; margin: 0 auto; padding: clamp(36px, 7vh, 64px) 24px 96px; }
 @media (prefers-reduced-motion: reduce) { .reader, .reader-shade { transition: none; } }
+dialog.about .page > p a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+dialog.about .page > p a:hover { color: var(--gold); }
