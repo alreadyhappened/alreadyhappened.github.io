@@ -1093,7 +1093,13 @@
   if (heroBox && beliefsBox) {
     const easeIO = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
     let swapTimer = 0, lastWorld = root.dataset.world;
+    let base = null;
     const follow = () => {
+      if (root.dataset.state === 'threshold') base = null;
+      if (root.dataset.state === 'committing' && !base) {   // capture before the hero re-measures itself
+        const c = getComputedStyle(heroBox);
+        base = { h: parseFloat(c.getPropertyValue('--art-h')) || innerHeight * 0.6, t: parseFloat(c.getPropertyValue('--art-top')) || innerHeight * 0.18, vh: innerHeight };
+      }
       const on = root.dataset.state === 'chosen' && innerWidth > 760;
       const wasOn = root.classList.contains('hero-follow');
       root.classList.toggle('hero-follow', on);
@@ -1109,10 +1115,12 @@
       }
       const W = document.documentElement.clientWidth, vh = innerHeight, H = heroBox.offsetHeight;
       const cs = getComputedStyle(heroBox);
-      const h0 = parseFloat(cs.getPropertyValue('--art-h')) || vh * 0.6;
-      const t0 = parseFloat(cs.getPropertyValue('--art-top')) || vh * 0.18;
+      // the hero's size and place as they were when the side was chosen, so nothing pops at the handoff
+      if (!base) base = { h: parseFloat(cs.getPropertyValue('--art-h')) || vh * 0.6, t: parseFloat(cs.getPropertyValue('--art-top')) || vh * 0.18, vh };
+      if (Math.abs(base.vh - vh) > 40) base = null, base = { h: parseFloat(cs.getPropertyValue('--art-h')) || vh * 0.6, t: parseFloat(cs.getPropertyValue('--art-top')) || vh * 0.18, vh };
+      const h0 = base.h, t0 = base.t;
       const nat = root.dataset.world === 'natural';
-      const x0 = W * (W >= 900 ? (nat ? 0.66 : 0.34) : 0.5), y0 = t0 + h0 / 2 - scrollY;
+      const x0 = W * (W >= 900 ? (nat ? 0.66 : 0.34) : 0.5), y0 = t0 + h0 / 2;   // travels straight to its resting height, no bob
       const h1 = Math.min(vh * 0.66, W * 0.38), back = root.classList.contains('reader-open') ? h1 * 0.3 : 0;
       const x1 = nat ? W + back : -back - scrollX;   // while reading it steps further off the edge, and moves with the page sideways
       const away = Math.max(0, vh * 0.75 - beliefsBox.getBoundingClientRect().bottom);
@@ -1221,6 +1229,8 @@
     });
     panel.querySelector('.reader-x').addEventListener('click', () => close());
     addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('reader-open')) close(); });
+    new MutationObserver(() => { if (root.classList.contains('reader-open')) close(); })
+      .observe(root, { attributes: true, attributeFilter: ['data-world'] });   // switching sides just closes the post
     addEventListener('popstate', e => {
       if (e.state && e.state.reader) load(e.state.reader, false);
       else close(true);

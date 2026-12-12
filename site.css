@@ -302,7 +302,7 @@ section.block { padding-top: clamp(72px, 13vh, 150px); }
   position: absolute; top: var(--art-top, 18svh); left: 50%;
   height: var(--art-h, 60svh); width: auto; max-width: none;
   transform: translateX(-50%); opacity: 0; pointer-events: none;
-  transition: opacity 1.2s ease, left 1.4s cubic-bezier(.7, 0, .2, 1);
+  transition: opacity 1.2s ease, left 1s cubic-bezier(.65, 0, .35, 1);   /* same length and shape as the reveal */
   -webkit-mask-image: radial-gradient(closest-side, #000 84%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 84%, transparent 100%);
 }
@@ -321,7 +321,7 @@ section.block { padding-top: clamp(72px, 13vh, 150px); }
   position: absolute; top: var(--art-top, 18svh); left: 50%; height: var(--art-h, 60svh); aspect-ratio: 1;
   transform: translateX(-50%); pointer-events: none; opacity: 0;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-  transition: opacity .6s ease, left 1.4s cubic-bezier(.7, 0, .2, 1);
+  transition: opacity .6s ease, left 1s cubic-bezier(.65, 0, .35, 1);
 }
 .pane > .art-gaze img { display: block; width: 100%; height: 100%; }
 .hero.gaze-human .pane[data-world="natural"] > .art-gaze,
