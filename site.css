@@ -730,21 +730,13 @@ html { scroll-behavior: smooth; }
 .entry-sub { color: var(--ink-2); font-size: .98rem; line-height: 1.45; font-style: italic; }
 @media (max-width: 760px) { .entry { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; } }
 
-/* ---------- The reader panel (posts opened on the home page) ---------- */
-.reader-shade { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .3); opacity: 0; pointer-events: none; transition: opacity .45s ease; }
-.reader {
-  position: fixed; top: 0; bottom: 0; right: 0; z-index: 61; width: min(52rem, 94vw); overflow-y: auto; overscroll-behavior: contain;
-  background: var(--grain), var(--wash), var(--bg); color: var(--ink); box-shadow: -24px 0 60px rgba(0, 0, 0, .3);
-  transform: translateX(105%); transition: transform .55s cubic-bezier(.2, .8, .2, 1); outline: none;
-}
-html[data-world="artificial"] .reader { right: auto; left: 0; transform: translateX(-105%); box-shadow: 24px 0 60px rgba(0, 0, 0, .3); }
-html.reader-open .reader { transform: none; }
-html.reader-open .reader-shade { opacity: 1; pointer-events: auto; }
-html.reader-open body { overflow: hidden; }
-.reader.is-loading .reader-body { opacity: .35; transition: opacity .2s; }
+/* ---------- Reading a post on the home page ----------
+   On wider screens a post opens in the same layer as the list, beside it: the list moves over and the
+   essay takes a column that stays in view while you read. Mirrored by side, away from the medallion:
+   artificial = medallion | list | essay; human = essay | list | medallion. On phones it opens full screen. */
 .reader-bar {
   position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 1.1rem; padding: 12px 16px 12px 24px;
-  background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule-soft);
 }
 .reader-bar .read-wheel { width: 20px; height: 20px; flex: none; }
@@ -755,8 +747,37 @@ html.reader-open body { overflow: hidden; }
 .reader-toc a.is-here { color: var(--ink); border-bottom-color: var(--gold); }
 .reader-x { margin-left: auto; flex: none; width: 40px; height: 40px; border: 0; background: none; cursor: pointer; font: 300 2.1rem/1 "Cormorant Garamond", serif; color: var(--ink-2); }
 .reader-x:hover { color: var(--gold); }
-.reader-body { max-width: 44rem; margin: 0 auto; padding: clamp(36px, 7vh, 64px) 24px 96px; }
-@media (prefers-reduced-motion: reduce) { .reader, .reader-shade { transition: none; } }
+.reader-body { max-width: 44rem; margin: 0 auto; padding: clamp(32px, 6vh, 56px) 28px 96px; }
+.reader.is-loading .reader-body { opacity: .35; transition: opacity .2s; }
+.reader-shade { display: none; }
+.feed li.is-reading .entry-title { color: var(--gold); }
+
+@media (min-width: 761px) {
+  .reader { display: none; outline: none; }
+  .beliefs.reading { display: flex; align-items: flex-start; gap: clamp(1.5rem, 3vw, 3rem); padding-left: 0; padding-right: 0; }
+  html[data-world="artificial"] .beliefs.reading { flex-direction: row; padding-left: 19vw; }
+  html[data-world="natural"] .beliefs.reading { flex-direction: row-reverse; padding-right: 19vw; }
+  .beliefs.reading .feed { flex: 0 0 min(27rem, 32vw); margin: 0; padding: 0; }
+  .beliefs.reading .entry { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
+  .beliefs.reading .entry-sub { display: none; }
+  .beliefs.reading .reader {
+    display: block; position: sticky; top: 0; flex: 1 1 auto; min-width: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain;
+    animation: reader-in .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  html[data-world="artificial"] .beliefs.reading .reader { border-left: 1px solid var(--rule-soft); }
+  html[data-world="natural"] .beliefs.reading .reader { border-right: 1px solid var(--rule-soft); --from: -24px; }
+}
+@keyframes reader-in { from { opacity: 0; transform: translateX(var(--from, 24px)); } }
+@media (max-width: 760px) {
+  .reader {
+    position: fixed; inset: 0; z-index: 61; overflow-y: auto; overscroll-behavior: contain; outline: none;
+    background: var(--grain), var(--wash), var(--bg); color: var(--ink);
+    transform: translateX(105%); transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  html.reader-open .reader { transform: none; }
+  html.reader-open body { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .reader { transition: none; animation: none; } }
 dialog.about .page > p a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 dialog.about .page > p a:hover { color: var(--gold); }
 
@@ -770,3 +791,5 @@ dialog.about .page > p { font-size: clamp(1.18rem, 1.6vw, 1.32rem); line-height:
 /* The page frame: fill the thin strip between the screen edge and the frame line, so content
    scrolling past never shows through it. */
 .frame { box-shadow: 0 0 0 12px var(--bg); }
+.reader .essay-title { overflow-wrap: anywhere; }
+html.reader-open .rail { opacity: 0; }

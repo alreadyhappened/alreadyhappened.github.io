@@ -1116,8 +1116,8 @@
   }
 
   /* ================= Reading essays in a panel on the home page =================
-     A post in either list opens as a panel that slides over the page (from the right in the human
-     world, the left in the artificial one) instead of leaving the home page. It keeps the essay's own
+     A post in either list opens beside the list, in the same layer (see .beliefs.reading in site.css),
+     instead of leaving the home page; on phones it opens full screen. It keeps the essay's own
      address, so the back button closes it and a shared link still opens the full page. Links from one
      essay to another open in the same panel. Inside: an X, a reading wheel, and the chapter numerals. */
   const feeds = document.querySelector('.feed');
@@ -1126,8 +1126,8 @@
     panel.className = 'reader'; panel.setAttribute('aria-hidden', 'true'); panel.tabIndex = -1;
     const R2 = 8, C2 = 2 * Math.PI * R2;
     panel.innerHTML = `<div class="reader-bar"><svg class="read-wheel" viewBox="0 0 20 20" aria-hidden="true"><circle class="track" cx="10" cy="10" r="${R2}"/><circle class="fill" cx="10" cy="10" r="${R2}" stroke-dasharray="${C2}" stroke-dashoffset="${C2}"/><circle class="done" cx="10" cy="10" r="${R2 + 0.8}"/></svg><nav class="reader-toc" aria-label="Chapters"></nav><button class="reader-x" type="button" aria-label="Close">&times;</button></div><div class="reader-body"></div>`;
-    const shade = document.createElement('div'); shade.className = 'reader-shade';
-    document.body.append(shade, panel);
+    const section = feeds.closest('section') || document.body;
+    section.append(panel);
     const bodyEl = panel.querySelector('.reader-body'), toc = panel.querySelector('.reader-toc');
     const wheel = panel.querySelector('.read-wheel'), wfill = panel.querySelector('.fill');
     let heads = [], links = [], openedFrom = null, token = 0;
@@ -1144,8 +1144,13 @@
     panel.addEventListener('scroll', progress, { passive: true });
     async function load(href, push) {
       const my = ++token;
-      root.classList.add('reader-open'); panel.setAttribute('aria-hidden', 'false');
+      root.classList.add('reader-open'); section.classList.add('reading'); panel.setAttribute('aria-hidden', 'false');
       panel.classList.add('is-loading');
+      document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
+      document.querySelector(`.feed a.entry[href="${new URL(href, location.href).pathname}"]`)?.closest('li')?.classList.add('is-reading');
+      // bring the reading column fully into view
+      const top = section.getBoundingClientRect().top;
+      if (innerWidth > 760 && top > 1) window.scrollTo({ top: scrollY + top, behavior: reduced ? 'auto' : 'smooth' });
       try {
         const res = await fetch(href);
         const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
@@ -1173,7 +1178,8 @@
     function close(fromHistory) {
       if (!root.classList.contains('reader-open')) return;
       token++;
-      root.classList.remove('reader-open'); panel.setAttribute('aria-hidden', 'true');
+      root.classList.remove('reader-open'); section.classList.remove('reading'); panel.setAttribute('aria-hidden', 'true');
+      document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
       document.title = openedFrom ? openedFrom.title : document.title;
       if (!fromHistory && history.state && history.state.reader) history.back();
     }
@@ -1188,7 +1194,6 @@
       }
     });
     panel.querySelector('.reader-x').addEventListener('click', () => close());
-    shade.addEventListener('click', () => close());
     addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('reader-open')) close(); });
     addEventListener('popstate', e => {
       if (e.state && e.state.reader) load(e.state.reader, false);
