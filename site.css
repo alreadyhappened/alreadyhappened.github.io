@@ -822,3 +822,12 @@ html.reader-open .rail { opacity: 0; }
 .reader-x { width: 38px; height: 38px; font-size: 1.7rem; }
 html.reader-open { background: var(--grain), var(--wash), var(--bg); background-attachment: fixed; }
 .entry-title { overflow-wrap: anywhere; }
+
+/* The switch sits on the side away from the reading column: top right in the human world, top left in
+   the digital one, gliding across when the world changes. (Phones keep it bottom centre.) */
+@media (min-width: 761px) {
+  .switch { right: auto; left: calc(100% - 30px); transform: translateX(-100%); transition: opacity .9s ease .4s, left .9s cubic-bezier(.65, 0, .35, 1), transform .9s cubic-bezier(.65, 0, .35, 1); }
+  html[data-world="artificial"] .switch { left: 30px; transform: none; }
+  .reader-toc { max-width: 60%; }
+}
+@media (min-width: 761px) { html[data-state="chosen"][data-world="artificial"] .mast { text-align: right; } }
