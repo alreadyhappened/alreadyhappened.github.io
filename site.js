@@ -1150,7 +1150,7 @@
     const panel = document.createElement('aside');
     panel.className = 'reader'; panel.setAttribute('aria-hidden', 'true'); panel.tabIndex = -1;
     const R2 = 8, C2 = 2 * Math.PI * R2;
-    panel.innerHTML = `<div class="reader-bar"><svg class="read-wheel" viewBox="0 0 20 20" aria-hidden="true"><circle class="track" cx="10" cy="10" r="${R2}"/><circle class="fill" cx="10" cy="10" r="${R2}" stroke-dasharray="${C2}" stroke-dashoffset="${C2}"/><circle class="done" cx="10" cy="10" r="${R2 + 0.8}"/></svg><nav class="reader-toc" aria-label="Chapters"></nav><button class="reader-x" type="button" aria-label="Close">&times;</button></div><div class="reader-body"></div>`;
+    panel.innerHTML = `<div class="reader-bar"><svg class="read-wheel" viewBox="0 0 20 20" aria-hidden="true"><circle class="track" cx="10" cy="10" r="${R2}"/><circle class="fill" cx="10" cy="10" r="${R2}" stroke-dasharray="${C2}" stroke-dashoffset="${C2}"/><circle class="done" cx="10" cy="10" r="${R2 + 0.8}"/></svg><nav class="reader-toc" aria-label="Chapters"></nav><button class="reader-x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div class="reader-body"></div>`;
     const section = feeds.closest('section') || document.body;
     section.append(panel);
     const bodyEl = panel.querySelector('.reader-body'), toc = panel.querySelector('.reader-toc');
