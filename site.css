@@ -534,10 +534,7 @@ html[data-world="natural"]::view-transition-new(root) { animation-name: wipe-fro
 .essay-body strong { font-weight: 600; }
 .essay-body p.preamble { color: var(--ink-3); font-style: italic; }
 .essay-body p.lede { display: flow-root; }
-.essay-body .cap {
-  float: left; font-family: "Cormorant Garamond", serif; font-weight: 400;
-  font-size: 4.4em; line-height: .78; padding: .06em .08em 0 0; color: var(--gold);
-}
+.essay-body .cap { float: none; font: inherit; color: inherit; padding: 0; }   /* no drop cap */
 .essay-body h2, .essay-body h3, .essay-body h4 { font-family: "Cormorant Garamond", serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
 .essay-body h2 { font-size: 2rem; margin: 2.2em 0 .7em; }
 .essay-body h3 { font-size: 1.55rem; margin: 1.8em 0 .6em; }
@@ -855,4 +852,10 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
 /* Centred titles read centred too. */
 @media (min-width: 761px) {
   html.title-centre[data-state="chosen"] .pane[data-world] .hero-text { text-align: center; }
+}
+
+/* Phones: once a side is chosen, the first post sits close under the title. */
+@media (max-width: 760px) {
+  html[data-state="chosen"] .hero-text { bottom: 48px; }
+  html[data-state="chosen"] section.beliefs { padding-top: 16px; }
 }
