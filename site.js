@@ -1104,7 +1104,7 @@
       const wasOn = root.classList.contains('hero-follow');
       root.classList.toggle('hero-follow', on);
       root.classList.toggle('is-scrolled', on && scrollY > 40);
-      if (!on) return;
+      if (!on) { root.classList.remove('title-centre'); return; }
       if (root.dataset.world !== lastWorld) {
         lastWorld = root.dataset.world;
         // glide across only when the switch is flipped after choosing, not on the first choice
@@ -1131,6 +1131,7 @@
       heroBox.style.setProperty('--mx', lerp(x0, x1, p).toFixed(1) + 'px');
       heroBox.style.setProperty('--my', lerp(y0, y1, p).toFixed(1) + 'px');
       heroBox.style.setProperty('--ms', (lerp(h0, h1, p) / h0).toFixed(4));
+      root.classList.toggle('title-centre', p > 0.6);   // the title takes the centre only once the medallion has cleared it
     };
     addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);
     new MutationObserver(follow).observe(root, { attributes: true, attributeFilter: ['data-state', 'data-world'] });
@@ -1159,6 +1160,17 @@
     const wheel = panel.querySelector('.read-wheel'), wfill = panel.querySelector('.fill');
     let heads = [], links = [], openedFrom = null, token = 0;
     const isEssay = a => a && a.origin === location.origin && /^\/blog\/[^/]+\.html$/.test(a.pathname);
+    // Glide the visible list from where it was to where the new layout puts it (instead of jumping).
+    function flipFrom() {
+      const list = document.querySelector(`.feed[data-in="${root.dataset.world}"]`);
+      if (!list) return null;
+      const a = list.getBoundingClientRect();
+      return () => {
+        const b = list.getBoundingClientRect();
+        list.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }],
+          { duration: 600, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      };
+    }
     function progress() {
       const max = panel.scrollHeight - panel.clientHeight;
       const p = max > 0 ? clamp01(panel.scrollTop / max) : 1;
@@ -1172,7 +1184,9 @@
     async function load(href, push) {
       const my = ++token;
       const wasOpen = root.classList.contains('reader-open');
+      const glide = !wasOpen && innerWidth > 760 && !reduced ? flipFrom() : null;
       root.classList.add('reader-open'); section.classList.add('reading');
+      if (glide) glide();
       if (!wasOpen) dispatchEvent(new Event('medallion-move')); panel.setAttribute('aria-hidden', 'false');
       panel.classList.add('is-loading');
       document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
@@ -1212,7 +1226,9 @@
     function close(fromHistory) {
       if (!root.classList.contains('reader-open')) return;
       token++;
+      const glide = innerWidth > 760 && !reduced ? flipFrom() : null;
       root.classList.remove('reader-open'); section.classList.remove('reading'); panel.setAttribute('aria-hidden', 'true');
+      if (glide) glide();
       dispatchEvent(new Event('medallion-move'));
       if (scrollX) window.scrollTo({ left: 0, behavior: 'instant' });
       document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));

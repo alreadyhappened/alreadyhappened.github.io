@@ -763,12 +763,12 @@ html { scroll-behavior: smooth; }
   .beliefs.reading .entry-sub { display: none; }
   .beliefs.reading .reader {
     display: block; position: sticky; top: 0; flex: 1 1 auto; min-width: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain;
-    animation: reader-in .5s cubic-bezier(.2, .8, .2, 1);
+    animation: reader-in .7s cubic-bezier(.2, .8, .2, 1);
   }
   html[data-world="artificial"] .beliefs.reading .reader { border-left: 1px solid var(--rule-soft); }
-  html[data-world="natural"] .beliefs.reading .reader { border-right: 1px solid var(--rule-soft); --from: -24px; }
+  html[data-world="natural"] .beliefs.reading .reader { border-right: 1px solid var(--rule-soft); --from: -64px; }
 }
-@keyframes reader-in { from { opacity: 0; transform: translateX(var(--from, 24px)); } }
+@keyframes reader-in { from { opacity: 0; transform: translateX(var(--from, 64px)); } }
 @media (max-width: 760px) {
   .reader {
     position: fixed; inset: 0; z-index: 61; overflow-y: auto; overscroll-behavior: contain; outline: none;
@@ -844,7 +844,7 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
   .pane .hero-text { width: max-content; max-width: min(40vw, 30rem); right: auto; transition: left .9s cubic-bezier(.65, 0, .35, 1), transform .9s cubic-bezier(.65, 0, .35, 1); }
   .pane[data-world="natural"] .hero-text { left: clamp(22px, 5vw, 76px); transform: translateX(0); }
   .pane[data-world="artificial"] .hero-text { left: calc(100% - clamp(22px, 5vw, 76px)); transform: translateX(-100%); }
-  html.is-scrolled[data-state="chosen"] .pane[data-world] .hero-text { left: 50%; transform: translateX(-50%); }
+  html.title-centre[data-state="chosen"] .pane[data-world] .hero-text { left: 50%; transform: translateX(-50%); }
   html[data-state="chosen"] .hero-text { text-align: center; }
 }
 @media (min-width: 761px) {
