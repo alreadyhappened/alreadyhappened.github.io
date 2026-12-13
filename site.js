@@ -1153,7 +1153,7 @@
     const panel = document.createElement('aside');
     panel.className = 'reader'; panel.setAttribute('aria-hidden', 'true'); panel.tabIndex = -1;
     const R2 = 8, C2 = 2 * Math.PI * R2;
-    panel.innerHTML = `<div class="reader-bar"><svg class="read-wheel" viewBox="0 0 20 20" aria-hidden="true"><circle class="track" cx="10" cy="10" r="${R2}"/><circle class="fill" cx="10" cy="10" r="${R2}" stroke-dasharray="${C2}" stroke-dashoffset="${C2}"/><circle class="done" cx="10" cy="10" r="${R2 + 0.8}"/></svg><nav class="reader-toc" aria-label="Chapters"></nav><button class="reader-x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div class="reader-body"></div>`;
+    panel.innerHTML = `<div class="reader-bar"><span class="wheel-pill"><svg class="read-wheel" viewBox="0 0 20 20" aria-hidden="true"><circle class="track" cx="10" cy="10" r="${R2}"/><circle class="fill" cx="10" cy="10" r="${R2}" stroke-dasharray="${C2}" stroke-dashoffset="${C2}"/><circle class="done" cx="10" cy="10" r="${R2 + 0.8}"/></svg></span><nav class="reader-toc" aria-label="Chapters"></nav><button class="reader-x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div class="reader-body"></div>`;
     const section = feeds.closest('section') || document.body;
     section.append(panel);
     const bodyEl = panel.querySelector('.reader-body'), toc = panel.querySelector('.reader-toc');
@@ -1219,7 +1219,7 @@
       main.querySelector('.essay-foot a[href="/"]')?.remove();
       bodyEl.innerHTML = ''; bodyEl.append(...main.childNodes);
       document.title = doc.title;
-      if (push) { history.scrollRestoration = 'manual'; history.pushState({ reader: href }, '', href); }   // going back must not scroll the page
+      if (push) { history.scrollRestoration = 'manual'; history[push === 'replace' ? 'replaceState' : 'pushState']({ reader: href }, '', href); }   // going back must not scroll the page
       // chapter numerals, from the essay's h2s (or h3s)
       const b = bodyEl.querySelector('.essay-body');
       heads = b ? [...b.querySelectorAll('h2')].filter(h => h.textContent.trim()) : [];
@@ -1253,7 +1253,7 @@
       panel.scrollTop = 0; panel.classList.remove('is-loading'); progress(); panel.focus({ preventScroll: true });
     }
     function close(fromHistory, now) {
-      if (!root.classList.contains('reader-open') || (closing && !now)) return;
+      if (!root.classList.contains('reader-open') || (closing && !now)) return Promise.resolve();
       const my = ++token;
       if (!fromHistory && history.state && history.state.reader) history.back();
       document.title = openedFrom ? openedFrom.title : document.title;
@@ -1268,10 +1268,10 @@
         dispatchEvent(new Event('medallion-move'));
         if (scrollX) window.scrollTo({ left: 0, behavior: 'instant' });
       };
-      if (now || !wide()) return finish();
+      if (now || !wide()) { finish(); return Promise.resolve(); }
       // the essay drifts back out first, then the list glides home
       closing = true; section.classList.add('gliding');
-      panel.animate([{ transform: 'none' }, { transform: `translateX(${offscreen()}px)` }],
+      return panel.animate([{ transform: 'none' }, { transform: `translateX(${offscreen()}px)` }],
         { duration: 650, easing: 'cubic-bezier(.55, 0, .8, .2)', fill: 'forwards' }).finished
         .then(() => { section.classList.remove('gliding'); finish(); }, () => {});
     }
@@ -1281,8 +1281,12 @@
       const inFeed = a.closest('.feed'), inPanel = a.closest('.reader');
       if ((inFeed || inPanel) && isEssay(a)) {
         e.preventDefault();
-        if (!root.classList.contains('reader-open')) openedFrom = { title: document.title };
-        load(a.href, true);
+        if (!root.classList.contains('reader-open')) { openedFrom = { title: document.title }; load(a.href, true); }
+        else if (inFeed) {   // another post from the list: the open one leaves first, then the new one comes in
+          const t = openedFrom && openedFrom.title;
+          close(true).then(() => { if (t) document.title = t; load(a.href, 'replace'); });
+        }
+        else load(a.href, true);   // a link inside the essay opens in place
       }
     });
     panel.querySelector('.reader-x').addEventListener('click', () => close());

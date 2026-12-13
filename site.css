@@ -865,3 +865,16 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
 .reader::-webkit-scrollbar { display: none; }
 /* While the essay slides in from off-screen, nothing it passes over widens the page. */
 .beliefs.gliding { overflow-x: clip; }
+/* The wheel's pill is a plain round box around the SVG: Safari ignores rounded corners when
+   blurring behind an SVG itself, which squared off the pill's edges. */
+.reader-bar .read-wheel { background: none; box-shadow: none; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; width: 20px; height: 20px; padding: 0; }
+.reader-bar .wheel-pill {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 0 0 1px var(--rule-soft); pointer-events: auto;
+}
+
+/* Desktop: the list starts a little closer under the title once a side is chosen. */
+@media (min-width: 761px) {
+  html[data-state="chosen"] section.beliefs { padding-top: clamp(36px, 6vh, 72px); }
+}
