@@ -892,3 +892,16 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
   ::view-transition-new(med-pic), ::view-transition-new(med-eyes), ::view-transition-new(med-gaze) { animation: none; }
   ::view-transition-old(med-pic), ::view-transition-old(med-eyes), ::view-transition-old(med-gaze) { animation: none; opacity: 0; }
 }
+
+/* The chosen side's title moves with the medallion, frame for frame (--tp, 0 at the top to 1 once
+   the medallion has reached the side): from its edge to the centre over the list, and back. */
+@media (min-width: 761px) {
+  html.hero-follow[data-state="chosen"] .pane[data-world="natural"] .hero-text {
+    left: calc(clamp(22px, 5vw, 76px) + (50% - clamp(22px, 5vw, 76px)) * var(--tp, 0));
+    transform: translateX(calc(-50% * var(--tp, 0))); transition: none;
+  }
+  html.hero-follow[data-state="chosen"] .pane[data-world="artificial"] .hero-text {
+    left: calc(100% - clamp(22px, 5vw, 76px) + (clamp(22px, 5vw, 76px) - 50%) * var(--tp, 0));
+    transform: translateX(calc(-100% + 50% * var(--tp, 0))); transition: none;
+  }
+}

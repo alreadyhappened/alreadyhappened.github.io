@@ -1104,7 +1104,7 @@
       const wasOn = root.classList.contains('hero-follow');
       root.classList.toggle('hero-follow', on);
       root.classList.toggle('is-scrolled', on && scrollY > 40);
-      if (!on) { root.classList.remove('title-centre'); return; }
+      if (!on) { root.classList.remove('title-centre'); root.style.removeProperty('--tp'); return; }
       if (root.dataset.world !== lastWorld) {
         lastWorld = root.dataset.world;
         // glide across only when the switch is flipped after choosing, not on the first choice
@@ -1131,7 +1131,8 @@
       heroBox.style.setProperty('--mx', lerp(x0, x1, p).toFixed(1) + 'px');
       heroBox.style.setProperty('--my', lerp(y0, y1, p).toFixed(1) + 'px');
       heroBox.style.setProperty('--ms', (lerp(h0, h1, p) / h0).toFixed(4));
-      root.classList.toggle('title-centre', p > 0.6);   // the title takes the centre only once the medallion has cleared it
+      root.style.setProperty('--tp', p.toFixed(4));   // the title travels to the centre on the same glide
+      root.classList.toggle('title-centre', p > 0.5);   // the title takes the centre only once the medallion has cleared it
     };
     addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);
     new MutationObserver(follow).observe(root, { attributes: true, attributeFilter: ['data-state', 'data-world'] });
@@ -1202,11 +1203,12 @@
       links.forEach((a, i) => a.classList.toggle('is-here', i === here));
     }
     panel.addEventListener('scroll', progress, { passive: true });
-    async function load(href, push) {
+    async function load(href, push, slideIn) {
       const my = ++token;
-      closing = false; panel.getAnimations().forEach(x => x.cancel()); section.classList.remove('gliding');
+      closing = false;
+      if (!slideIn) { panel.getAnimations().forEach(x => x.cancel()); section.classList.remove('gliding'); }
       const wasOpen = root.classList.contains('reader-open');
-      if (wasOpen) panel.classList.add('is-loading');
+      if (wasOpen && !slideIn) panel.classList.add('is-loading');
       document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
       document.querySelector(`.feed a.entry[href="${new URL(href, location.href).pathname}"]`)?.closest('li')?.classList.add('is-reading');
       let main, doc;
@@ -1242,8 +1244,9 @@
         if (dy) window.scrollTo({ top: scrollY + dy, behavior: reduced ? 'auto' : 'smooth' });
       }
       if (glide) glide();
-      if (!wasOpen) {
-        dispatchEvent(new Event('medallion-move'));
+      if (!wasOpen) dispatchEvent(new Event('medallion-move'));
+      if (!wasOpen || slideIn) {
+        panel.getAnimations().forEach(x => x.cancel());
         if (wide()) {   // from fully off the screen's edge to its place
           section.classList.add('gliding');
           panel.animate([{ transform: `translateX(${offscreen()}px)` }, { transform: 'none' }], { duration: DUR, easing: EASE })
@@ -1283,8 +1286,13 @@
         e.preventDefault();
         if (!root.classList.contains('reader-open')) { openedFrom = { title: document.title }; load(a.href, true); }
         else if (inFeed) {   // another post from the list: the open one leaves first, then the new one comes in
-          const t = openedFrom && openedFrom.title;
-          close(true).then(() => { if (t) document.title = t; load(a.href, 'replace'); });
+          const my = ++token;
+          if (!wide()) { load(a.href, 'replace'); return; }
+          // only the essay changes: it slides off, the next one slides in; the list stays where it is
+          panel.getAnimations().forEach(x => x.cancel()); section.classList.add('gliding');
+          panel.animate([{ transform: 'none' }, { transform: `translateX(${offscreen()}px)` }],
+            { duration: 550, easing: 'cubic-bezier(.55, 0, .8, .2)', fill: 'forwards' }).finished
+            .then(() => { if (my === token) load(a.href, 'replace', true); }, () => {});
         }
         else load(a.href, true);   // a link inside the essay opens in place
       }
