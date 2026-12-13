@@ -856,7 +856,7 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
 
 /* Phones: once a side is chosen, the first post sits close under the title. */
 @media (max-width: 760px) {
-  html[data-state="chosen"] .hero-text { bottom: 48px; }
+  html[data-state="chosen"] .hero-text { bottom: 76px; }
   html[data-state="chosen"] section.beliefs { padding-top: 16px; }
 }
 
