@@ -859,3 +859,7 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
   html[data-state="chosen"] .hero-text { bottom: 48px; }
   html[data-state="chosen"] section.beliefs { padding-top: 16px; }
 }
+
+/* The reading wheel shows progress, so the essay column has no scrollbar of its own. */
+.reader { scrollbar-width: none; }
+.reader::-webkit-scrollbar { display: none; }
