@@ -863,3 +863,5 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
 /* The reading wheel shows progress, so the essay column has no scrollbar of its own. */
 .reader { scrollbar-width: none; }
 .reader::-webkit-scrollbar { display: none; }
+/* While the essay slides in from off-screen, nothing it passes over widens the page. */
+.beliefs.gliding { overflow-x: clip; }

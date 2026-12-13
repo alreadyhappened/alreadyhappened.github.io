@@ -1163,9 +1163,14 @@
     // Opening and closing are one glide: the list eases to its new place while the essay drifts in
     // (or out) beside it, on the same curve and timing. The essay is fetched before anything moves
     // (and prefetched on hover), so it arrives already written rather than filling in afterwards.
-    const DUR = 950, EASE = 'cubic-bezier(.45, 0, .15, 1)';
+    const DUR = 1150, EASE = 'cubic-bezier(.45, 0, .15, 1)';
     const wide = () => innerWidth > 760 && !reduced;
     const side = () => root.dataset.world === 'natural' ? -1 : 1;
+    // how far the essay column must move to sit just past the screen edge on its side
+    const offscreen = () => {
+      const r = panel.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+      return side() > 0 ? Math.max(vw - r.left, 0) + 20 : -(Math.max(r.right, 0) + 20);
+    };
     function flipFrom() {
       const list = document.querySelector(`.feed[data-in="${root.dataset.world}"]`);
       if (!list) return null;
@@ -1199,7 +1204,7 @@
     panel.addEventListener('scroll', progress, { passive: true });
     async function load(href, push) {
       const my = ++token;
-      closing = false; panel.getAnimations().forEach(x => x.cancel());
+      closing = false; panel.getAnimations().forEach(x => x.cancel()); section.classList.remove('gliding');
       const wasOpen = root.classList.contains('reader-open');
       if (wasOpen) panel.classList.add('is-loading');
       document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
@@ -1239,9 +1244,10 @@
       if (glide) glide();
       if (!wasOpen) {
         dispatchEvent(new Event('medallion-move'));
-        if (wide()) {
-          panel.animate([{ transform: `translateX(${side() * 180}px)` }, { transform: 'none' }], { duration: DUR, easing: EASE });
-          panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR * 0.7, easing: 'cubic-bezier(.3, 0, .2, 1)' });
+        if (wide()) {   // from fully off the screen's edge to its place
+          section.classList.add('gliding');
+          panel.animate([{ transform: `translateX(${offscreen()}px)` }, { transform: 'none' }], { duration: DUR, easing: EASE })
+            .finished.then(() => section.classList.remove('gliding'), () => {});
         }
       }
       panel.scrollTop = 0; panel.classList.remove('is-loading'); progress(); panel.focus({ preventScroll: true });
@@ -1254,7 +1260,7 @@
       document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
       const finish = () => {
         if (my !== token) return;
-        closing = false;
+        closing = false; section.classList.remove('gliding');
         const glide = wide() ? flipFrom() : null;
         root.classList.remove('reader-open'); section.classList.remove('reading'); panel.setAttribute('aria-hidden', 'true');
         panel.getAnimations().forEach(x => x.cancel());
@@ -1264,9 +1270,10 @@
       };
       if (now || !wide()) return finish();
       // the essay drifts back out first, then the list glides home
-      closing = true;
-      panel.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${side() * 120}px)` }],
-        { duration: 420, easing: 'cubic-bezier(.5, 0, .75, 0)', fill: 'forwards' }).finished.then(finish, () => {});
+      closing = true; section.classList.add('gliding');
+      panel.animate([{ transform: 'none' }, { transform: `translateX(${offscreen()}px)` }],
+        { duration: 650, easing: 'cubic-bezier(.55, 0, .8, .2)', fill: 'forwards' }).finished
+        .then(() => { section.classList.remove('gliding'); finish(); }, () => {});
     }
     document.addEventListener('click', e => {
       const a = e.target.closest('a');
