@@ -703,11 +703,12 @@ html { scroll-behavior: smooth; }
 @media (min-width: 761px) {
   html.hero-follow .pane { clip-path: none; }
   html.hero-follow[data-state] .pane[data-world] > .art-img, html.hero-follow[data-state] .pane[data-world] > .art-gaze {
-    position: fixed; left: var(--mx); top: var(--my); height: var(--mh); transform: translate(-50%, -50%);
+    position: fixed; left: 0; top: 0; height: var(--mh0);
+    transform: translate(calc(var(--mx) - 50%), calc(var(--my) - 50%)) scale(var(--ms, 1)); will-change: transform;
     transition: opacity 1.2s ease;
   }
   html.hero-follow.hero-swap[data-state] .pane[data-world] > .art-img, html.hero-follow.hero-swap[data-state] .pane[data-world] > .art-gaze {
-    transition: opacity 1.2s ease, left 1.3s cubic-bezier(.7, 0, .2, 1), top 1.3s cubic-bezier(.7, 0, .2, 1), height 1.3s cubic-bezier(.7, 0, .2, 1);
+    transition: opacity 1.2s ease, transform 1.3s cubic-bezier(.7, 0, .2, 1);
   }
   html.hero-follow main > section:not(.hero) { position: relative; z-index: 1; }
   html.hero-follow.is-scrolled .rail { opacity: 0; }
@@ -837,9 +838,17 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
 .reader-x { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; }
 .reader-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 
-/* Once a side is chosen, its big title sits centred over the list (the split screen keeps them at the edges). */
+/* Once a side is chosen and the page has moved down, its big title slides to the centre, over the list.
+   At the very top (medallion still large in the middle) it stays at its edge, so the two never overlap. */
 @media (min-width: 761px) {
-  html[data-state="chosen"] .pane[data-world="natural"] .hero-text, html[data-state="chosen"] .pane[data-world="artificial"] .hero-text { right: auto; width: min(40vw, 30rem); text-align: center; transform: translateX(-50%); }
-  html[data-state="chosen"] .pane[data-world="natural"] .hero-text,
-  html[data-state="chosen"] .pane[data-world="artificial"] .hero-text { left: 50%; }   /* centred over the list of posts */
+  .pane .hero-text { width: max-content; max-width: min(40vw, 30rem); right: auto; transition: left .9s cubic-bezier(.65, 0, .35, 1), transform .9s cubic-bezier(.65, 0, .35, 1); }
+  .pane[data-world="natural"] .hero-text { left: clamp(22px, 5vw, 76px); transform: translateX(0); }
+  .pane[data-world="artificial"] .hero-text { left: calc(100% - clamp(22px, 5vw, 76px)); transform: translateX(-100%); }
+  html.is-scrolled[data-state="chosen"] .pane[data-world] .hero-text { left: 50%; transform: translateX(-50%); }
+  html[data-state="chosen"] .hero-text { text-align: center; }
 }
+@media (min-width: 761px) {
+  html[data-state="chosen"] .hero-sub { margin-left: auto; margin-right: auto; }
+}
+.hero-sub a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.hero-sub a:hover { color: var(--gold); }

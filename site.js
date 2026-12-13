@@ -168,7 +168,7 @@
     let ready = 0;
     for (const [k, im] of Object.entries(srcs)) {
       im.decoding = 'async';
-      im.onload = () => { if (++ready === 2) { cv.classList.add('is-loaded'); size(); } };
+      im.onload = () => { if (++ready === 2) { cv.classList.add('is-loaded'); size(); draw(); } };
       im.src = `/art/${el.dataset.art}-${w}-${k}.jpg`;
     }
     const ctx = cv.getContext('2d'), off = document.createElement('canvas'), octx = off.getContext('2d');
@@ -176,8 +176,8 @@
     function size() {
       const h = img.getBoundingClientRect().height || 600;
       const n = Math.min(2048, Math.round(h * Math.min(devicePixelRatio || 1, 2)));
-      if (n > S) { S = n; k = S / 1024; cv.width = cv.height = S; }   // only ever grows, so moving and resizing stay cheap
-      draw();
+      // only ever grows, and only redraws when it does: moving and scaling are left to the browser
+      if (n > S) { S = n; k = S / 1024; cv.width = cv.height = S; draw(); }
     }
     // Curves are quadratics through an eye's two corners and an apex; y at any x along them.
     const yAt = (c0, c1, apex, x) => {
@@ -1126,9 +1126,11 @@
       const away = Math.max(0, vh * 0.75 - beliefsBox.getBoundingClientRect().bottom);
       const y1 = vh / 2 - away;
       const p = easeIO(clamp01(scrollY / (H * 0.5)));   // reaches the side well before the list arrives
+      // moved and scaled as one layer (transform), never re-laid out: smooth on slower machines too
+      heroBox.style.setProperty('--mh0', h0.toFixed(1) + 'px');
       heroBox.style.setProperty('--mx', lerp(x0, x1, p).toFixed(1) + 'px');
       heroBox.style.setProperty('--my', lerp(y0, y1, p).toFixed(1) + 'px');
-      heroBox.style.setProperty('--mh', lerp(h0, h1, p).toFixed(1) + 'px');
+      heroBox.style.setProperty('--ms', (lerp(h0, h1, p) / h0).toFixed(4));
     };
     addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);
     new MutationObserver(follow).observe(root, { attributes: true, attributeFilter: ['data-state', 'data-world'] });
