@@ -905,3 +905,10 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
     transform: translateX(calc(-100% + 50% * var(--tp, 0))); transition: none;
   }
 }
+
+/* The wheel and X sit in their own margins either side of the text, never over it. */
+@media (min-width: 761px) {
+  .beliefs.reading { width: max(100%, calc(19vw + min(24rem, 30vw) + 46rem + 100px + 6rem)); }
+  .beliefs.reading .reader { flex-basis: calc(46rem + 100px); }
+  .beliefs.reading .reader-body { padding-left: 74px; padding-right: 74px; max-width: calc(44rem + 100px); }
+}
