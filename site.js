@@ -1160,7 +1160,12 @@
     const wheel = panel.querySelector('.read-wheel'), wfill = panel.querySelector('.fill');
     let heads = [], links = [], openedFrom = null, token = 0;
     const isEssay = a => a && a.origin === location.origin && /^\/blog\/[^/]+\.html$/.test(a.pathname);
-    // Glide the visible list from where it was to where the new layout puts it (instead of jumping).
+    // Opening and closing are one glide: the list eases to its new place while the essay drifts in
+    // (or out) beside it, on the same curve and timing. The essay is fetched before anything moves
+    // (and prefetched on hover), so it arrives already written rather than filling in afterwards.
+    const DUR = 950, EASE = 'cubic-bezier(.45, 0, .15, 1)';
+    const wide = () => innerWidth > 760 && !reduced;
+    const side = () => root.dataset.world === 'natural' ? -1 : 1;
     function flipFrom() {
       const list = document.querySelector(`.feed[data-in="${root.dataset.world}"]`);
       if (!list) return null;
@@ -1168,9 +1173,20 @@
       return () => {
         const b = list.getBoundingClientRect();
         list.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }],
-          { duration: 600, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+          { duration: DUR, easing: EASE });
       };
     }
+    const pages = new Map();
+    function fetchPage(href) {
+      if (!pages.has(href)) pages.set(href, fetch(href).then(r => r.ok ? r.text() : Promise.reject(r.status))
+        .catch(err => { pages.delete(href); throw err; }));
+      return pages.get(href);
+    }
+    document.addEventListener('pointerover', e => {
+      const a = e.target.closest && e.target.closest('.feed a.entry');
+      if (a && isEssay(a)) fetchPage(a.href).catch(() => {});
+    });
+    let closing = false;
     function progress() {
       const max = panel.scrollHeight - panel.clientHeight;
       const p = max > 0 ? clamp01(panel.scrollTop / max) : 1;
@@ -1183,15 +1199,36 @@
     panel.addEventListener('scroll', progress, { passive: true });
     async function load(href, push) {
       const my = ++token;
+      closing = false; panel.getAnimations().forEach(x => x.cancel());
       const wasOpen = root.classList.contains('reader-open');
-      const glide = !wasOpen && innerWidth > 760 && !reduced ? flipFrom() : null;
-      root.classList.add('reader-open'); section.classList.add('reading');
-      if (glide) glide();
-      if (!wasOpen) dispatchEvent(new Event('medallion-move')); panel.setAttribute('aria-hidden', 'false');
-      panel.classList.add('is-loading');
+      if (wasOpen) panel.classList.add('is-loading');
       document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
       document.querySelector(`.feed a.entry[href="${new URL(href, location.href).pathname}"]`)?.closest('li')?.classList.add('is-reading');
-      // bring the reading column fully into view
+      let main, doc;
+      try {
+        doc = new DOMParser().parseFromString(await fetchPage(href), 'text/html');
+        main = doc.querySelector('main.essay');
+      } catch (err) { main = null; }
+      if (my !== token) return;
+      if (!main) { location.href = href; return; }   // anything unexpected: just go to the page
+      main.querySelector('.essay-foot a[href="/"]')?.remove();
+      bodyEl.innerHTML = ''; bodyEl.append(...main.childNodes);
+      document.title = doc.title;
+      if (push) { history.scrollRestoration = 'manual'; history.pushState({ reader: href }, '', href); }   // going back must not scroll the page
+      // chapter numerals, from the essay's h2s (or h3s)
+      const b = bodyEl.querySelector('.essay-body');
+      heads = b ? [...b.querySelectorAll('h2')].filter(h => h.textContent.trim()) : [];
+      if (heads.length < 2 && b) heads = [...b.querySelectorAll('h3')].filter(h => h.textContent.trim());
+      if (heads.length < 2) heads = [];
+      toc.innerHTML = ''; links = heads.map((h, i) => {
+        const a = document.createElement('a'); a.href = '#'; a.textContent = h.textContent.trim().replace(/[.:]$/, '');
+        if (!/^[0-9IVXLC]+$/i.test(a.textContent)) a.className = 'is-title';
+        a.addEventListener('click', e => { e.preventDefault(); panel.scrollTo({ top: h.offsetTop - 70, behavior: reduced ? 'auto' : 'smooth' }); });
+        toc.append(a); return a;
+      });
+      // now open (or, if already open, just show the new essay)
+      const glide = !wasOpen && wide() ? flipFrom() : null;
+      root.classList.add('reader-open'); section.classList.add('reading'); panel.setAttribute('aria-hidden', 'false');
       // bring the reading column into view: down to the list, and sideways if it runs past the window
       if (innerWidth > 760) {
         const st = section.getBoundingClientRect().top, r = panel.getBoundingClientRect(), vw = document.documentElement.clientWidth;
@@ -1199,41 +1236,37 @@
         if (dx) window.scrollTo({ left: scrollX + dx, behavior: 'instant' });
         if (dy) window.scrollTo({ top: scrollY + dy, behavior: reduced ? 'auto' : 'smooth' });
       }
-      try {
-        const res = await fetch(href);
-        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-        if (my !== token) return;
-        const main = doc.querySelector('main.essay');
-        if (!main) throw new Error('no essay');
-        main.querySelector('.essay-foot a[href="/"]')?.remove();
-        bodyEl.innerHTML = ''; bodyEl.append(...main.childNodes);
-        document.title = doc.title;
-        if (push) history.pushState({ reader: href }, '', href);
-        // chapter numerals, from the essay's h2s (or h3s)
-        const b = bodyEl.querySelector('.essay-body');
-        heads = b ? [...b.querySelectorAll('h2')].filter(h => h.textContent.trim()) : [];
-        if (heads.length < 2 && b) heads = [...b.querySelectorAll('h3')].filter(h => h.textContent.trim());
-        if (heads.length < 2) heads = [];
-        toc.innerHTML = ''; links = heads.map((h, i) => {
-          const a = document.createElement('a'); a.href = '#'; a.textContent = h.textContent.trim().replace(/[.:]$/, '');
-          if (!/^[0-9IVXLC]+$/i.test(a.textContent)) a.className = 'is-title';
-          a.addEventListener('click', e => { e.preventDefault(); panel.scrollTo({ top: h.offsetTop - 70, behavior: reduced ? 'auto' : 'smooth' }); });
-          toc.append(a); return a;
-        });
-        panel.scrollTop = 0; panel.classList.remove('is-loading'); progress(); panel.focus({ preventScroll: true });
-      } catch (err) { location.href = href; }   // anything unexpected: just go to the page
-    }
-    function close(fromHistory) {
-      if (!root.classList.contains('reader-open')) return;
-      token++;
-      const glide = innerWidth > 760 && !reduced ? flipFrom() : null;
-      root.classList.remove('reader-open'); section.classList.remove('reading'); panel.setAttribute('aria-hidden', 'true');
       if (glide) glide();
-      dispatchEvent(new Event('medallion-move'));
-      if (scrollX) window.scrollTo({ left: 0, behavior: 'instant' });
-      document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
-      document.title = openedFrom ? openedFrom.title : document.title;
+      if (!wasOpen) {
+        dispatchEvent(new Event('medallion-move'));
+        if (wide()) {
+          panel.animate([{ transform: `translateX(${side() * 180}px)` }, { transform: 'none' }], { duration: DUR, easing: EASE });
+          panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR * 0.7, easing: 'cubic-bezier(.3, 0, .2, 1)' });
+        }
+      }
+      panel.scrollTop = 0; panel.classList.remove('is-loading'); progress(); panel.focus({ preventScroll: true });
+    }
+    function close(fromHistory, now) {
+      if (!root.classList.contains('reader-open') || (closing && !now)) return;
+      const my = ++token;
       if (!fromHistory && history.state && history.state.reader) history.back();
+      document.title = openedFrom ? openedFrom.title : document.title;
+      document.querySelectorAll('.feed li.is-reading').forEach(li => li.classList.remove('is-reading'));
+      const finish = () => {
+        if (my !== token) return;
+        closing = false;
+        const glide = wide() ? flipFrom() : null;
+        root.classList.remove('reader-open'); section.classList.remove('reading'); panel.setAttribute('aria-hidden', 'true');
+        panel.getAnimations().forEach(x => x.cancel());
+        if (glide) glide();
+        dispatchEvent(new Event('medallion-move'));
+        if (scrollX) window.scrollTo({ left: 0, behavior: 'instant' });
+      };
+      if (now || !wide()) return finish();
+      // the essay drifts back out first, then the list glides home
+      closing = true;
+      panel.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${side() * 120}px)` }],
+        { duration: 420, easing: 'cubic-bezier(.5, 0, .75, 0)', fill: 'forwards' }).finished.then(finish, () => {});
     }
     document.addEventListener('click', e => {
       const a = e.target.closest('a');
@@ -1247,7 +1280,7 @@
     });
     panel.querySelector('.reader-x').addEventListener('click', () => close());
     addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('reader-open')) close(); });
-    new MutationObserver(() => { if (root.classList.contains('reader-open')) close(); })
+    new MutationObserver(() => { if (root.classList.contains('reader-open')) close(false, true); })
       .observe(root, { attributes: true, attributeFilter: ['data-world'] });   // switching sides just closes the post
     addEventListener('popstate', e => {
       if (e.state && e.state.reader) load(e.state.reader, false);

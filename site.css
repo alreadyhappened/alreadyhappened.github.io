@@ -763,7 +763,6 @@ html { scroll-behavior: smooth; }
   .beliefs.reading .entry-sub { display: none; }
   .beliefs.reading .reader {
     display: block; position: sticky; top: 0; flex: 1 1 auto; min-width: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain;
-    animation: reader-in .7s cubic-bezier(.2, .8, .2, 1);
   }
   html[data-world="artificial"] .beliefs.reading .reader { border-left: 1px solid var(--rule-soft); }
   html[data-world="natural"] .beliefs.reading .reader { border-right: 1px solid var(--rule-soft); --from: -64px; }
@@ -852,3 +851,8 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
 }
 .hero-sub a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .hero-sub a:hover { color: var(--gold); }
+
+/* Centred titles read centred too. */
+@media (min-width: 761px) {
+  html.title-centre[data-state="chosen"] .pane[data-world] .hero-text { text-align: center; }
+}
