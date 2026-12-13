@@ -837,9 +837,9 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
 .reader-x { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; }
 .reader-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 
-/* Once a side is chosen, its big title sits centred in the free half (the split screen keeps them at the edges). */
+/* Once a side is chosen, its big title sits centred over the list (the split screen keeps them at the edges). */
 @media (min-width: 761px) {
   html[data-state="chosen"] .pane[data-world="natural"] .hero-text, html[data-state="chosen"] .pane[data-world="artificial"] .hero-text { right: auto; width: min(40vw, 30rem); text-align: center; transform: translateX(-50%); }
-  html[data-state="chosen"] .pane[data-world="natural"] .hero-text { left: 25%; }
-  html[data-state="chosen"] .pane[data-world="artificial"] .hero-text { left: 75%; }
+  html[data-state="chosen"] .pane[data-world="natural"] .hero-text,
+  html[data-state="chosen"] .pane[data-world="artificial"] .hero-text { left: 50%; }   /* centred over the list of posts */
 }
