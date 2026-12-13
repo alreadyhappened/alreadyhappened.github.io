@@ -878,3 +878,17 @@ html.reader-open { background: var(--grain), var(--wash), var(--bg); background-
 @media (min-width: 761px) {
   html[data-state="chosen"] section.beliefs { padding-top: clamp(36px, 6vh, 72px); }
 }
+
+/* Switching sides while the medallion is travelling: it stays out of the wipe's frozen snapshot of
+   the old screen, so only the live medallion shows, gliding across (never a flash of where it was). */
+@media (min-width: 761px) {
+  html.hero-follow[data-world="natural"] .pane[data-world="natural"] > img.art-img,
+  html.hero-follow[data-world="artificial"] .pane[data-world="artificial"] > img.art-img { view-transition-name: med-pic; }
+  html.hero-follow[data-world="natural"] .pane[data-world="natural"] > .art-eyes,
+  html.hero-follow[data-world="artificial"] .pane[data-world="artificial"] > .art-eyes { view-transition-name: med-eyes; }
+  html.hero-follow[data-world="natural"] .pane[data-world="natural"] > .art-gaze,
+  html.hero-follow[data-world="artificial"] .pane[data-world="artificial"] > .art-gaze { view-transition-name: med-gaze; }
+  ::view-transition-group(med-pic), ::view-transition-group(med-eyes), ::view-transition-group(med-gaze),
+  ::view-transition-new(med-pic), ::view-transition-new(med-eyes), ::view-transition-new(med-gaze) { animation: none; }
+  ::view-transition-old(med-pic), ::view-transition-old(med-eyes), ::view-transition-old(med-gaze) { animation: none; opacity: 0; }
+}
