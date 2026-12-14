@@ -263,7 +263,12 @@
       }
     }
     new ResizeObserver(size).observe(img);
-    eyeLayers.push(draw);
+    // once a side is chosen, only the side on show repaints its lids; the other catches up the moment it appears
+    let stale = false;
+    const shown = () => root.dataset.state !== 'chosen' || root.dataset.world === w;
+    eyeLayers.push(() => { if (shown()) { stale = false; draw(); } else stale = true; });
+    new MutationObserver(() => { if (stale && shown()) { stale = false; draw(); } })
+      .observe(root, { attributes: true, attributeFilter: ['data-world', 'data-state'] });
     img.after(cv);
   }
 
@@ -1109,8 +1114,8 @@
         lastWorld = root.dataset.world;
         // glide across only when the switch is flipped after choosing, not on the first choice
         if (wasOn) {
-          root.classList.add('hero-swap'); clearTimeout(swapTimer);
-          swapTimer = setTimeout(() => root.classList.remove('hero-swap'), 1400);
+          root.classList.add('hero-swap', 'hero-swap-late'); clearTimeout(swapTimer);
+          swapTimer = setTimeout(() => root.classList.remove('hero-swap', 'hero-swap-late'), 2300);
         }
       }
       const W = document.documentElement.clientWidth, vh = innerHeight, H = heroBox.offsetHeight;
@@ -1137,7 +1142,7 @@
     addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);
     new MutationObserver(follow).observe(root, { attributes: true, attributeFilter: ['data-state', 'data-world'] });
     addEventListener('medallion-move', () => {   // reader opened or closed: glide rather than jump
-      root.classList.add('hero-swap'); clearTimeout(swapTimer);
+      root.classList.remove('hero-swap-late'); root.classList.add('hero-swap'); clearTimeout(swapTimer);
       swapTimer = setTimeout(() => root.classList.remove('hero-swap'), 1400); follow();
     });
     if (document.fonts) document.fonts.ready.then(follow);
